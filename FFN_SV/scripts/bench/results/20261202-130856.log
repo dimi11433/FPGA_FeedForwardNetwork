@@ -1,0 +1,10 @@
+[    0.000s] note   Session 4; TMS hold #6 (180 s): check1 Nano D3, check2 chip pin 32
+[    0.000s] info   mode=run nano=/dev/cu.usbserial-110 uart=None
+[    2.634s] nano   FFN JTAG helper ready. All lines released. Type help.
+[    2.634s] send   line tms 0
+[    3.143s] nano   > line tms 0
+[    3.143s] nano   Held low (expect < 0.4 V).
+[  183.182s] send   line tms 1
+[  183.726s] nano   > line tms 1
+[  183.726s] nano   Released (expect ~3.3 V).
+[  363.750s] send   release

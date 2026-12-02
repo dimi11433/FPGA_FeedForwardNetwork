@@ -1,0 +1,276 @@
+{"time": "2026-12-02T12:17:41.818", "t": 0.0, "kind": "note", "data": "Session 4; idcode loop for scope capture (blue TCK pin 24, green TDO pin 26)"}
+{"time": "2026-12-02T12:17:41.818", "t": 0.0002, "kind": "info", "data": "mode=loop nano=/dev/cu.usbserial-110 uart=/dev/cu.usbserial-0001"}
+{"time": "2026-12-02T12:17:44.526", "t": 2.7086, "kind": "nano", "data": "FFN JTAG helper ready. All lines released. Type help."}
+{"time": "2026-12-02T12:17:44.527", "t": 2.709, "kind": "info", "data": "loop 1/90"}
+{"time": "2026-12-02T12:17:44.527", "t": 2.709, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:17:45.053", "t": 3.2347, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:17:47.053", "t": 5.2356, "kind": "info", "data": "loop 2/90"}
+{"time": "2026-12-02T12:17:47.054", "t": 5.2359, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:17:47.570", "t": 5.7519, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:17:49.571", "t": 7.7527, "kind": "info", "data": "loop 3/90"}
+{"time": "2026-12-02T12:17:49.571", "t": 7.753, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:17:50.092", "t": 8.2738, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:17:52.097", "t": 10.2793, "kind": "info", "data": "loop 4/90"}
+{"time": "2026-12-02T12:17:52.098", "t": 10.2797, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:17:52.610", "t": 10.7918, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:17:54.614", "t": 12.7962, "kind": "info", "data": "loop 5/90"}
+{"time": "2026-12-02T12:17:54.615", "t": 12.7967, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:17:55.132", "t": 13.3146, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:17:57.137", "t": 15.3189, "kind": "info", "data": "loop 6/90"}
+{"time": "2026-12-02T12:17:57.138", "t": 15.3202, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:17:57.655", "t": 15.8374, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:17:59.661", "t": 17.843, "kind": "info", "data": "loop 7/90"}
+{"time": "2026-12-02T12:17:59.661", "t": 17.8431, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:00.181", "t": 18.3633, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:02.187", "t": 20.3688, "kind": "info", "data": "loop 8/90"}
+{"time": "2026-12-02T12:18:02.187", "t": 20.3692, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:02.707", "t": 20.8894, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:04.713", "t": 22.8949, "kind": "info", "data": "loop 9/90"}
+{"time": "2026-12-02T12:18:04.713", "t": 22.8953, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:05.232", "t": 23.4139, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:07.235", "t": 25.4175, "kind": "info", "data": "loop 10/90"}
+{"time": "2026-12-02T12:18:07.236", "t": 25.418, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:07.750", "t": 25.9321, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:09.756", "t": 27.9378, "kind": "info", "data": "loop 11/90"}
+{"time": "2026-12-02T12:18:09.756", "t": 27.9383, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:10.277", "t": 28.4595, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:12.279", "t": 30.461, "kind": "info", "data": "loop 12/90"}
+{"time": "2026-12-02T12:18:12.279", "t": 30.4614, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:12.802", "t": 30.9845, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:14.804", "t": 32.9863, "kind": "info", "data": "loop 13/90"}
+{"time": "2026-12-02T12:18:14.805", "t": 32.9868, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:15.323", "t": 33.5053, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:17.329", "t": 35.5107, "kind": "info", "data": "loop 14/90"}
+{"time": "2026-12-02T12:18:17.329", "t": 35.511, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:17.852", "t": 36.0342, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:19.853", "t": 38.0347, "kind": "info", "data": "loop 15/90"}
+{"time": "2026-12-02T12:18:19.853", "t": 38.0355, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:20.377", "t": 38.5591, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:22.383", "t": 40.565, "kind": "info", "data": "loop 16/90"}
+{"time": "2026-12-02T12:18:22.385", "t": 40.5669, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:22.905", "t": 41.0874, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:24.910", "t": 43.0926, "kind": "info", "data": "loop 17/90"}
+{"time": "2026-12-02T12:18:24.911", "t": 43.0927, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:25.427", "t": 43.6088, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:27.429", "t": 45.6111, "kind": "info", "data": "loop 18/90"}
+{"time": "2026-12-02T12:18:27.430", "t": 45.6121, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:27.954", "t": 46.1364, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:29.960", "t": 48.1418, "kind": "info", "data": "loop 19/90"}
+{"time": "2026-12-02T12:18:29.960", "t": 48.1426, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:30.479", "t": 48.661, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:32.480", "t": 50.6627, "kind": "info", "data": "loop 20/90"}
+{"time": "2026-12-02T12:18:32.481", "t": 50.6631, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:33.002", "t": 51.1837, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:35.004", "t": 53.1861, "kind": "info", "data": "loop 21/90"}
+{"time": "2026-12-02T12:18:35.004", "t": 53.1863, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:35.512", "t": 53.6941, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:37.515", "t": 55.6973, "kind": "info", "data": "loop 22/90"}
+{"time": "2026-12-02T12:18:37.515", "t": 55.6976, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:38.032", "t": 56.2144, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:40.036", "t": 58.2185, "kind": "info", "data": "loop 23/90"}
+{"time": "2026-12-02T12:18:40.038", "t": 58.2198, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:40.555", "t": 58.737, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:42.560", "t": 60.7421, "kind": "info", "data": "loop 24/90"}
+{"time": "2026-12-02T12:18:42.560", "t": 60.7426, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:43.074", "t": 61.256, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:45.076", "t": 63.2583, "kind": "info", "data": "loop 25/90"}
+{"time": "2026-12-02T12:18:45.077", "t": 63.2587, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:45.594", "t": 63.7763, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:47.595", "t": 65.7774, "kind": "info", "data": "loop 26/90"}
+{"time": "2026-12-02T12:18:47.596", "t": 65.7778, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:48.119", "t": 66.3011, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:50.122", "t": 68.3041, "kind": "info", "data": "loop 27/90"}
+{"time": "2026-12-02T12:18:50.123", "t": 68.3056, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:50.638", "t": 68.8199, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:52.643", "t": 70.8253, "kind": "info", "data": "loop 28/90"}
+{"time": "2026-12-02T12:18:52.643", "t": 70.8256, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:53.158", "t": 71.3403, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:55.162", "t": 73.3441, "kind": "info", "data": "loop 29/90"}
+{"time": "2026-12-02T12:18:55.162", "t": 73.3445, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:55.682", "t": 73.8638, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:18:57.685", "t": 75.8668, "kind": "info", "data": "loop 30/90"}
+{"time": "2026-12-02T12:18:57.685", "t": 75.867, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:18:58.201", "t": 76.3835, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:00.202", "t": 78.3844, "kind": "info", "data": "loop 31/90"}
+{"time": "2026-12-02T12:19:00.202", "t": 78.3846, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:00.722", "t": 78.9038, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:02.727", "t": 80.9093, "kind": "info", "data": "loop 32/90"}
+{"time": "2026-12-02T12:19:02.727", "t": 80.9096, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:03.245", "t": 81.4269, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:05.250", "t": 83.4324, "kind": "info", "data": "loop 33/90"}
+{"time": "2026-12-02T12:19:05.251", "t": 83.4329, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:05.762", "t": 83.9443, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:07.766", "t": 85.9487, "kind": "info", "data": "loop 34/90"}
+{"time": "2026-12-02T12:19:07.767", "t": 85.949, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:08.287", "t": 86.4696, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:10.293", "t": 88.4749, "kind": "info", "data": "loop 35/90"}
+{"time": "2026-12-02T12:19:10.293", "t": 88.4753, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:10.809", "t": 88.9916, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:12.815", "t": 90.9971, "kind": "info", "data": "loop 36/90"}
+{"time": "2026-12-02T12:19:12.815", "t": 90.9976, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:13.336", "t": 91.5184, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:15.337", "t": 93.5196, "kind": "info", "data": "loop 37/90"}
+{"time": "2026-12-02T12:19:15.338", "t": 93.5198, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:15.851", "t": 94.0337, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:17.855", "t": 96.0377, "kind": "info", "data": "loop 38/90"}
+{"time": "2026-12-02T12:19:17.856", "t": 96.0378, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:18.371", "t": 96.5529, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:20.372", "t": 98.5547, "kind": "info", "data": "loop 39/90"}
+{"time": "2026-12-02T12:19:20.373", "t": 98.5551, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:20.887", "t": 99.0696, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:22.893", "t": 101.0748, "kind": "info", "data": "loop 40/90"}
+{"time": "2026-12-02T12:19:22.893", "t": 101.0751, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:23.410", "t": 101.5921, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:25.415", "t": 103.5976, "kind": "info", "data": "loop 41/90"}
+{"time": "2026-12-02T12:19:25.416", "t": 103.598, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:25.933", "t": 104.1155, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:27.937", "t": 106.1196, "kind": "info", "data": "loop 42/90"}
+{"time": "2026-12-02T12:19:27.938", "t": 106.1198, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:28.459", "t": 106.6414, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:30.465", "t": 108.647, "kind": "info", "data": "loop 43/90"}
+{"time": "2026-12-02T12:19:30.465", "t": 108.6473, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:30.984", "t": 109.1661, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:32.989", "t": 111.1717, "kind": "info", "data": "loop 44/90"}
+{"time": "2026-12-02T12:19:32.990", "t": 111.1722, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:33.513", "t": 111.6953, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:35.519", "t": 113.7009, "kind": "info", "data": "loop 45/90"}
+{"time": "2026-12-02T12:19:35.519", "t": 113.701, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:36.033", "t": 114.2157, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:38.039", "t": 116.221, "kind": "info", "data": "loop 46/90"}
+{"time": "2026-12-02T12:19:38.039", "t": 116.2215, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:38.557", "t": 116.7395, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:40.563", "t": 118.745, "kind": "info", "data": "loop 47/90"}
+{"time": "2026-12-02T12:19:40.563", "t": 118.7455, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:41.088", "t": 119.2704, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:43.093", "t": 121.2748, "kind": "info", "data": "loop 48/90"}
+{"time": "2026-12-02T12:19:43.093", "t": 121.2752, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:43.618", "t": 121.7999, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:45.621", "t": 123.8033, "kind": "info", "data": "loop 49/90"}
+{"time": "2026-12-02T12:19:45.622", "t": 123.8038, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:46.141", "t": 124.3236, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:48.151", "t": 126.3337, "kind": "info", "data": "loop 50/90"}
+{"time": "2026-12-02T12:19:48.152", "t": 126.3342, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:48.679", "t": 126.8616, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:50.685", "t": 128.867, "kind": "info", "data": "loop 51/90"}
+{"time": "2026-12-02T12:19:50.685", "t": 128.8677, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:51.204", "t": 129.3859, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:53.208", "t": 131.3901, "kind": "info", "data": "loop 52/90"}
+{"time": "2026-12-02T12:19:53.208", "t": 131.3905, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:53.726", "t": 131.9081, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:55.727", "t": 133.9088, "kind": "info", "data": "loop 53/90"}
+{"time": "2026-12-02T12:19:55.727", "t": 133.9093, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:56.248", "t": 134.4301, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:19:58.249", "t": 136.431, "kind": "info", "data": "loop 54/90"}
+{"time": "2026-12-02T12:19:58.249", "t": 136.4315, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:19:58.767", "t": 136.9489, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:00.772", "t": 138.9545, "kind": "info", "data": "loop 55/90"}
+{"time": "2026-12-02T12:20:00.773", "t": 138.9548, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:01.291", "t": 139.4734, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:03.297", "t": 141.4791, "kind": "info", "data": "loop 56/90"}
+{"time": "2026-12-02T12:20:03.299", "t": 141.4813, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:03.823", "t": 142.0051, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:05.829", "t": 144.0109, "kind": "info", "data": "loop 57/90"}
+{"time": "2026-12-02T12:20:05.829", "t": 144.0118, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:06.353", "t": 144.5352, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:08.358", "t": 146.5408, "kind": "info", "data": "loop 58/90"}
+{"time": "2026-12-02T12:20:08.359", "t": 146.5412, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:08.873", "t": 147.0548, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:10.876", "t": 149.0579, "kind": "info", "data": "loop 59/90"}
+{"time": "2026-12-02T12:20:10.876", "t": 149.0585, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:11.396", "t": 149.5782, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:13.401", "t": 151.5838, "kind": "info", "data": "loop 60/90"}
+{"time": "2026-12-02T12:20:13.402", "t": 151.5841, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:13.918", "t": 152.1002, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:15.923", "t": 154.1057, "kind": "info", "data": "loop 61/90"}
+{"time": "2026-12-02T12:20:15.924", "t": 154.1062, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:16.449", "t": 154.6315, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:18.455", "t": 156.6372, "kind": "info", "data": "loop 62/90"}
+{"time": "2026-12-02T12:20:18.456", "t": 156.6379, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:18.977", "t": 157.1592, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:20.982", "t": 159.1648, "kind": "info", "data": "loop 63/90"}
+{"time": "2026-12-02T12:20:20.983", "t": 159.1655, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:21.496", "t": 159.678, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:23.500", "t": 161.6822, "kind": "info", "data": "loop 64/90"}
+{"time": "2026-12-02T12:20:23.501", "t": 161.6831, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:24.016", "t": 162.1982, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:26.021", "t": 164.2035, "kind": "info", "data": "loop 65/90"}
+{"time": "2026-12-02T12:20:26.022", "t": 164.2038, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:26.543", "t": 164.7257, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:28.544", "t": 166.7266, "kind": "info", "data": "loop 66/90"}
+{"time": "2026-12-02T12:20:28.545", "t": 166.727, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:29.064", "t": 167.2466, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:31.070", "t": 169.2521, "kind": "info", "data": "loop 67/90"}
+{"time": "2026-12-02T12:20:31.070", "t": 169.2526, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:31.587", "t": 169.7695, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:33.592", "t": 171.7748, "kind": "info", "data": "loop 68/90"}
+{"time": "2026-12-02T12:20:33.593", "t": 171.7753, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:34.101", "t": 172.2832, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:36.104", "t": 174.2861, "kind": "info", "data": "loop 69/90"}
+{"time": "2026-12-02T12:20:36.104", "t": 174.2866, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:36.627", "t": 174.8094, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:38.632", "t": 176.8148, "kind": "info", "data": "loop 70/90"}
+{"time": "2026-12-02T12:20:38.633", "t": 176.8153, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:39.150", "t": 177.3328, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:41.156", "t": 179.3381, "kind": "info", "data": "loop 71/90"}
+{"time": "2026-12-02T12:20:41.156", "t": 179.3385, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:41.675", "t": 179.857, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:43.680", "t": 181.8626, "kind": "info", "data": "loop 72/90"}
+{"time": "2026-12-02T12:20:43.681", "t": 181.8628, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:44.199", "t": 182.3814, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:46.203", "t": 184.3852, "kind": "info", "data": "loop 73/90"}
+{"time": "2026-12-02T12:20:46.204", "t": 184.3859, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:46.723", "t": 184.9051, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:48.731", "t": 186.913, "kind": "info", "data": "loop 74/90"}
+{"time": "2026-12-02T12:20:48.731", "t": 186.9133, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:49.246", "t": 187.4285, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:51.250", "t": 189.4321, "kind": "info", "data": "loop 75/90"}
+{"time": "2026-12-02T12:20:51.250", "t": 189.4325, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:51.767", "t": 189.9494, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:53.772", "t": 191.9539, "kind": "info", "data": "loop 76/90"}
+{"time": "2026-12-02T12:20:53.772", "t": 191.9544, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:54.294", "t": 192.4764, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:56.300", "t": 194.4819, "kind": "info", "data": "loop 77/90"}
+{"time": "2026-12-02T12:20:56.300", "t": 194.4823, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:56.815", "t": 194.9973, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:20:58.820", "t": 197.0028, "kind": "info", "data": "loop 78/90"}
+{"time": "2026-12-02T12:20:58.821", "t": 197.0033, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:20:59.342", "t": 197.5245, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:21:01.348", "t": 199.5302, "kind": "info", "data": "loop 79/90"}
+{"time": "2026-12-02T12:21:01.348", "t": 199.5307, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:21:01.868", "t": 200.0504, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:21:03.871", "t": 202.0536, "kind": "info", "data": "loop 80/90"}
+{"time": "2026-12-02T12:21:03.872", "t": 202.054, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:21:04.389", "t": 202.5711, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:21:06.389", "t": 204.5718, "kind": "info", "data": "loop 81/90"}
+{"time": "2026-12-02T12:21:06.390", "t": 204.572, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:21:06.903", "t": 205.0852, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:21:08.904", "t": 207.086, "kind": "info", "data": "loop 82/90"}
+{"time": "2026-12-02T12:21:08.905", "t": 207.0876, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:21:09.428", "t": 207.6101, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:21:11.434", "t": 209.616, "kind": "info", "data": "loop 83/90"}
+{"time": "2026-12-02T12:21:11.434", "t": 209.6165, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:21:11.960", "t": 210.1424, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:21:13.965", "t": 212.1469, "kind": "info", "data": "loop 84/90"}
+{"time": "2026-12-02T12:21:13.965", "t": 212.1474, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:21:14.483", "t": 212.6649, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:21:16.488", "t": 214.6705, "kind": "info", "data": "loop 85/90"}
+{"time": "2026-12-02T12:21:16.489", "t": 214.6709, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:21:17.014", "t": 215.1965, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:21:19.019", "t": 217.2017, "kind": "info", "data": "loop 86/90"}
+{"time": "2026-12-02T12:21:19.020", "t": 217.2019, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:21:19.545", "t": 217.7277, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:21:21.548", "t": 219.7299, "kind": "info", "data": "loop 87/90"}
+{"time": "2026-12-02T12:21:21.548", "t": 219.7303, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:21:22.069", "t": 220.2517, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:21:24.073", "t": 222.2552, "kind": "info", "data": "loop 88/90"}
+{"time": "2026-12-02T12:21:24.073", "t": 222.2555, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:21:24.593", "t": 222.7758, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:21:26.599", "t": 224.7817, "kind": "info", "data": "loop 89/90"}
+{"time": "2026-12-02T12:21:26.600", "t": 224.782, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:21:27.115", "t": 225.2974, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:21:29.121", "t": 227.3029, "kind": "info", "data": "loop 90/90"}
+{"time": "2026-12-02T12:21:29.121", "t": 227.3034, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T12:21:29.645", "t": 227.8272, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T12:21:31.649", "t": 229.8312, "kind": "send", "data": "release"}
+{"time": "2026-12-02T12:21:32.170", "t": 230.3519, "kind": "nano", "data": "> release\r\nAll lines released."}
+{"time": "2026-12-02T12:21:32.328", "t": 230.5108, "kind": "info", "data": "UART bytes received from chip: 0"}

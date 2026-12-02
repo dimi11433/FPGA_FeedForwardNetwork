@@ -1,0 +1,433 @@
+[    0.000s] note   Session 4; idcode loop #9, TMS on D7, green on pin 32
+[    0.000s] info   mode=loop nano=/dev/cu.usbserial-110 uart=None
+[    2.629s] nano   FFN JTAG helper ready. All lines released. Type help.
+[    2.630s] info   loop 1/90
+[    2.630s] send   idcode
+[    3.148s] nano   > idcode
+[    3.148s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[    3.148s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[    5.154s] info   loop 2/90
+[    5.154s] send   idcode
+[    5.677s] nano   > idcode
+[    5.677s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[    5.677s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[    7.683s] info   loop 3/90
+[    7.684s] send   idcode
+[    8.205s] nano   > idcode
+[    8.205s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[    8.205s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   10.211s] info   loop 4/90
+[   10.211s] send   idcode
+[   10.734s] nano   > idcode
+[   10.734s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   10.734s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   12.737s] info   loop 5/90
+[   12.739s] send   idcode
+[   13.261s] nano   > idcode
+[   13.261s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   13.261s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   15.266s] info   loop 6/90
+[   15.267s] send   idcode
+[   15.783s] nano   > idcode
+[   15.783s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   15.783s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   17.789s] info   loop 7/90
+[   17.789s] send   idcode
+[   18.313s] nano   > idcode
+[   18.313s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   18.313s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   20.319s] info   loop 8/90
+[   20.319s] send   idcode
+[   20.836s] nano   > idcode
+[   20.836s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   20.836s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   22.842s] info   loop 9/90
+[   22.842s] send   idcode
+[   23.364s] nano   > idcode
+[   23.364s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   23.364s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   25.370s] info   loop 10/90
+[   25.370s] send   idcode
+[   25.894s] nano   > idcode
+[   25.894s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   25.894s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   27.896s] info   loop 11/90
+[   27.896s] send   idcode
+[   28.418s] nano   > idcode
+[   28.418s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   28.418s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   30.424s] info   loop 12/90
+[   30.425s] send   idcode
+[   30.950s] nano   > idcode
+[   30.950s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   30.950s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   32.956s] info   loop 13/90
+[   32.956s] send   idcode
+[   33.469s] nano   > idcode
+[   33.469s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   33.469s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   35.474s] info   loop 14/90
+[   35.475s] send   idcode
+[   35.996s] nano   > idcode
+[   35.996s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   35.996s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   38.002s] info   loop 15/90
+[   38.002s] send   idcode
+[   38.524s] nano   > idcode
+[   38.524s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   38.524s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   40.529s] info   loop 16/90
+[   40.530s] send   idcode
+[   41.042s] nano   > idcode
+[   41.042s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   41.042s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   43.048s] info   loop 17/90
+[   43.049s] send   idcode
+[   43.567s] nano   > idcode
+[   43.567s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   43.567s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   45.573s] info   loop 18/90
+[   45.573s] send   idcode
+[   46.095s] nano   > idcode
+[   46.095s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   46.095s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   48.099s] info   loop 19/90
+[   48.100s] send   idcode
+[   48.616s] nano   > idcode
+[   48.616s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   48.616s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   50.617s] info   loop 20/90
+[   50.617s] send   idcode
+[   51.142s] nano   > idcode
+[   51.142s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   51.142s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   53.148s] info   loop 21/90
+[   53.148s] send   idcode
+[   53.665s] nano   > idcode
+[   53.665s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   53.665s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   55.667s] info   loop 22/90
+[   55.667s] send   idcode
+[   56.181s] nano   > idcode
+[   56.181s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   56.181s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   58.187s] info   loop 23/90
+[   58.188s] send   idcode
+[   58.705s] nano   > idcode
+[   58.705s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   58.705s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   60.711s] info   loop 24/90
+[   60.711s] send   idcode
+[   61.230s] nano   > idcode
+[   61.230s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   61.230s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   63.236s] info   loop 25/90
+[   63.236s] send   idcode
+[   63.756s] nano   > idcode
+[   63.756s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   63.756s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   65.762s] info   loop 26/90
+[   65.763s] send   idcode
+[   66.283s] nano   > idcode
+[   66.283s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   66.283s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   68.284s] info   loop 27/90
+[   68.284s] send   idcode
+[   68.810s] nano   > idcode
+[   68.810s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   68.810s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   70.816s] info   loop 28/90
+[   70.816s] send   idcode
+[   71.332s] nano   > idcode
+[   71.332s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   71.332s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   73.336s] info   loop 29/90
+[   73.336s] send   idcode
+[   73.852s] nano   > idcode
+[   73.852s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   73.852s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   75.857s] info   loop 30/90
+[   75.857s] send   idcode
+[   76.381s] nano   > idcode
+[   76.381s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   76.381s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   78.386s] info   loop 31/90
+[   78.386s] send   idcode
+[   78.908s] nano   > idcode
+[   78.908s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   78.908s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   80.914s] info   loop 32/90
+[   80.914s] send   idcode
+[   81.439s] nano   > idcode
+[   81.439s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   81.439s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   83.444s] info   loop 33/90
+[   83.445s] send   idcode
+[   83.969s] nano   > idcode
+[   83.969s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   83.969s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   85.971s] info   loop 34/90
+[   85.971s] send   idcode
+[   86.494s] nano   > idcode
+[   86.494s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   86.494s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   88.495s] info   loop 35/90
+[   88.496s] send   idcode
+[   89.020s] nano   > idcode
+[   89.020s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   89.020s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   91.021s] info   loop 36/90
+[   91.022s] send   idcode
+[   91.547s] nano   > idcode
+[   91.547s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   91.547s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   93.553s] info   loop 37/90
+[   93.553s] send   idcode
+[   94.074s] nano   > idcode
+[   94.074s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   94.074s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   96.075s] info   loop 38/90
+[   96.076s] send   idcode
+[   96.600s] nano   > idcode
+[   96.600s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   96.600s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   98.606s] info   loop 39/90
+[   98.606s] send   idcode
+[   99.125s] nano   > idcode
+[   99.125s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   99.125s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  101.131s] info   loop 40/90
+[  101.131s] send   idcode
+[  101.650s] nano   > idcode
+[  101.650s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  101.650s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  103.651s] info   loop 41/90
+[  103.652s] send   idcode
+[  104.170s] nano   > idcode
+[  104.170s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  104.170s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  106.176s] info   loop 42/90
+[  106.176s] send   idcode
+[  106.695s] nano   > idcode
+[  106.695s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  106.695s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  108.701s] info   loop 43/90
+[  108.701s] send   idcode
+[  109.219s] nano   > idcode
+[  109.219s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  109.219s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  111.225s] info   loop 44/90
+[  111.225s] send   idcode
+[  111.739s] nano   > idcode
+[  111.739s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  111.739s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  113.743s] info   loop 45/90
+[  113.743s] send   idcode
+[  114.256s] nano   > idcode
+[  114.256s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  114.256s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  116.261s] info   loop 46/90
+[  116.262s] send   idcode
+[  116.784s] nano   > idcode
+[  116.784s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  116.784s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  118.789s] info   loop 47/90
+[  118.790s] send   idcode
+[  119.310s] nano   > idcode
+[  119.310s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  119.310s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  121.315s] info   loop 48/90
+[  121.316s] send   idcode
+[  121.835s] nano   > idcode
+[  121.835s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  121.835s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  123.840s] info   loop 49/90
+[  123.840s] send   idcode
+[  124.360s] nano   > idcode
+[  124.360s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  124.360s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  126.366s] info   loop 50/90
+[  126.366s] send   idcode
+[  126.889s] nano   > idcode
+[  126.889s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  126.889s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  128.894s] info   loop 51/90
+[  128.895s] send   idcode
+[  129.415s] nano   > idcode
+[  129.415s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  129.415s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  131.421s] info   loop 52/90
+[  131.421s] send   idcode
+[  131.940s] nano   > idcode
+[  131.940s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  131.940s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  133.941s] info   loop 53/90
+[  133.942s] send   idcode
+[  134.466s] nano   > idcode
+[  134.466s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  134.466s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  136.471s] info   loop 54/90
+[  136.472s] send   idcode
+[  136.983s] nano   > idcode
+[  136.983s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  136.983s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  138.988s] info   loop 55/90
+[  138.989s] send   idcode
+[  139.503s] nano   > idcode
+[  139.503s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  139.503s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  141.509s] info   loop 56/90
+[  141.509s] send   idcode
+[  142.030s] nano   > idcode
+[  142.030s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  142.030s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  144.035s] info   loop 57/90
+[  144.036s] send   idcode
+[  144.562s] nano   > idcode
+[  144.562s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  144.562s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  146.563s] info   loop 58/90
+[  146.564s] send   idcode
+[  147.078s] nano   > idcode
+[  147.078s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  147.078s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  149.080s] info   loop 59/90
+[  149.081s] send   idcode
+[  149.600s] nano   > idcode
+[  149.600s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  149.600s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  151.604s] info   loop 60/90
+[  151.604s] send   idcode
+[  152.124s] nano   > idcode
+[  152.124s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  152.124s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  154.126s] info   loop 61/90
+[  154.126s] send   idcode
+[  154.647s] nano   > idcode
+[  154.647s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  154.647s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  156.652s] info   loop 62/90
+[  156.653s] send   idcode
+[  157.170s] nano   > idcode
+[  157.170s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  157.170s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  159.175s] info   loop 63/90
+[  159.176s] send   idcode
+[  159.694s] nano   > idcode
+[  159.694s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  159.694s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  161.700s] info   loop 64/90
+[  161.701s] send   idcode
+[  162.216s] nano   > idcode
+[  162.216s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  162.216s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  164.220s] info   loop 65/90
+[  164.220s] send   idcode
+[  164.738s] nano   > idcode
+[  164.738s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  164.738s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  166.743s] info   loop 66/90
+[  166.744s] send   idcode
+[  167.265s] nano   > idcode
+[  167.265s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  167.265s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  169.270s] info   loop 67/90
+[  169.271s] send   idcode
+[  169.792s] nano   > idcode
+[  169.792s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  169.792s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  171.798s] info   loop 68/90
+[  171.800s] send   idcode
+[  172.323s] nano   > idcode
+[  172.323s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  172.323s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  174.324s] info   loop 69/90
+[  174.326s] send   idcode
+[  174.845s] nano   > idcode
+[  174.845s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  174.845s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  176.850s] info   loop 70/90
+[  176.851s] send   idcode
+[  177.370s] nano   > idcode
+[  177.370s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  177.370s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  179.375s] info   loop 71/90
+[  179.376s] send   idcode
+[  179.899s] nano   > idcode
+[  179.899s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  179.899s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  181.905s] info   loop 72/90
+[  181.905s] send   idcode
+[  182.422s] nano   > idcode
+[  182.422s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  182.422s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  184.427s] info   loop 73/90
+[  184.428s] send   idcode
+[  184.949s] nano   > idcode
+[  184.949s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  184.949s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  186.952s] info   loop 74/90
+[  186.953s] send   idcode
+[  187.475s] nano   > idcode
+[  187.475s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  187.475s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  189.477s] info   loop 75/90
+[  189.478s] send   idcode
+[  189.997s] nano   > idcode
+[  189.997s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  189.997s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  192.003s] info   loop 76/90
+[  192.003s] send   idcode
+[  192.518s] nano   > idcode
+[  192.518s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  192.518s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  194.525s] info   loop 77/90
+[  194.525s] send   idcode
+[  195.044s] nano   > idcode
+[  195.044s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  195.044s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  197.049s] info   loop 78/90
+[  197.050s] send   idcode
+[  197.559s] nano   > idcode
+[  197.559s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  197.559s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  199.565s] info   loop 79/90
+[  199.565s] send   idcode
+[  200.084s] nano   > idcode
+[  200.084s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  200.084s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  202.089s] info   loop 80/90
+[  202.089s] send   idcode
+[  202.603s] nano   > idcode
+[  202.603s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  202.603s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  204.608s] info   loop 81/90
+[  204.609s] send   idcode
+[  205.125s] nano   > idcode
+[  205.125s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  205.125s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  207.130s] info   loop 82/90
+[  207.133s] send   idcode
+[  207.655s] nano   > idcode
+[  207.655s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  207.655s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  209.660s] info   loop 83/90
+[  209.661s] send   idcode
+[  210.176s] nano   > idcode
+[  210.176s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  210.176s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  212.180s] info   loop 84/90
+[  212.181s] send   idcode
+[  212.691s] nano   > idcode
+[  212.691s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  212.691s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  214.697s] info   loop 85/90
+[  214.697s] send   idcode
+[  215.220s] nano   > idcode
+[  215.220s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  215.220s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[  217.225s] info   loop 86/90
+[  217.226s] send   idcode
+[  217.749s] nano   > idcode
+[  217.749s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[  217.749s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected

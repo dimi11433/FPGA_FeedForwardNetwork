@@ -1,0 +1,10 @@
+{"time": "2026-12-02T15:17:02.300", "t": 0.0, "kind": "note", "data": "Session 4; reset experiment: hold RST_N low 3 s via D6, release, watch UART 8 s"}
+{"time": "2026-12-02T15:17:02.301", "t": 0.0002, "kind": "info", "data": "mode=run nano=/dev/cu.usbserial-110 uart=/dev/cu.usbserial-0001"}
+{"time": "2026-12-02T15:17:05.006", "t": 2.7061, "kind": "nano", "data": "FFN JTAG helper ready. All lines released. Type help."}
+{"time": "2026-12-02T15:17:05.007", "t": 2.7065, "kind": "send", "data": "line rst 0"}
+{"time": "2026-12-02T15:17:05.530", "t": 3.23, "kind": "nano", "data": "> line rst 0\r\nHeld low (expect < 0.4 V)."}
+{"time": "2026-12-02T15:17:08.536", "t": 6.2352, "kind": "send", "data": "line rst 1"}
+{"time": "2026-12-02T15:17:09.049", "t": 6.7486, "kind": "nano", "data": "> line rst 1\r\nReleased (expect ~3.3 V)."}
+{"time": "2026-12-02T15:17:20.060", "t": 17.7592, "kind": "send", "data": "release"}
+{"time": "2026-12-02T15:17:20.575", "t": 18.2744, "kind": "nano", "data": "> release\r\nAll lines released."}
+{"time": "2026-12-02T15:17:20.709", "t": 18.4086, "kind": "info", "data": "UART bytes received from chip: 0"}

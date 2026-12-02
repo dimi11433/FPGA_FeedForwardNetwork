@@ -1,0 +1,9 @@
+[    0.000s] note   Session 4; TMS meter check #3: tms low 60 s then released
+[    0.000s] info   mode=run nano=/dev/cu.usbserial-110 uart=None
+[    2.629s] nano   FFN JTAG helper ready. All lines released. Type help.
+[    2.629s] send   line tms 0
+[    3.147s] nano   > line tms 0
+[    3.147s] nano   Held low (expect < 0.4 V).
+[   63.153s] send   line tms 1
+[   63.667s] nano   > line tms 1
+[   63.667s] nano   Released (expect ~3.3 V).

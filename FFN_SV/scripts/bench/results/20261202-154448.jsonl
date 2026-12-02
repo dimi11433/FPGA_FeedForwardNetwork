@@ -1,0 +1,17 @@
+{"time": "2026-12-02T15:44:48.247", "t": 0.0, "kind": "note", "data": "Session 4; Test 1 bonus: 10k pull-ups to 3.3V on pins 26 and 31 (both read 39 mV)"}
+{"time": "2026-12-02T15:44:48.247", "t": 0.0001, "kind": "info", "data": "mode=run nano=/dev/cu.usbserial-110 uart=None"}
+{"time": "2026-12-02T15:44:50.874", "t": 2.6272, "kind": "nano", "data": "FFN JTAG helper ready. All lines released. Type help."}
+{"time": "2026-12-02T15:44:50.875", "t": 2.6277, "kind": "send", "data": "tdo"}
+{"time": "2026-12-02T15:44:51.400", "t": 3.1531, "kind": "nano", "data": "> tdo\r\nTDO at the pin: 0.04 V"}
+{"time": "2026-12-02T15:44:52.406", "t": 4.1585, "kind": "send", "data": "trst 0"}
+{"time": "2026-12-02T15:44:52.920", "t": 4.6726, "kind": "nano", "data": "> trst 0\r\nTRST_N held LOW (TAP in reset)."}
+{"time": "2026-12-02T15:44:53.925", "t": 5.6773, "kind": "send", "data": "trst 1"}
+{"time": "2026-12-02T15:44:54.440", "t": 6.1926, "kind": "nano", "data": "> trst 1\r\nTRST_N released (high)."}
+{"time": "2026-12-02T15:44:55.441", "t": 7.1937, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T15:44:55.957", "t": 7.7093, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T15:44:56.960", "t": 8.7127, "kind": "send", "data": "bypass"}
+{"time": "2026-12-02T15:44:57.478", "t": 9.2309, "kind": "nano", "data": "> bypass\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nBYPASS sent 0xA5C3, got 0x0000  FAIL (expected input shifted by one bit)"}
+{"time": "2026-12-02T15:44:58.483", "t": 10.2354, "kind": "send", "data": "tdo"}
+{"time": "2026-12-02T15:44:59.001", "t": 10.7542, "kind": "nano", "data": "> tdo\r\nTDO at the pin: 0.04 V"}
+{"time": "2026-12-02T15:45:00.007", "t": 11.7594, "kind": "send", "data": "release"}
+{"time": "2026-12-02T15:45:00.528", "t": 12.2807, "kind": "nano", "data": "> release\r\nAll lines released."}
