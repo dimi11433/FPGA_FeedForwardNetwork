@@ -65,10 +65,10 @@ def groups_not_background(data):
     return out
 
 
-def open_port(port):
+def open_port(port, baud=115200):
     import serial
     s = serial.Serial()
-    s.port, s.baudrate, s.timeout = port, 115200, 0.05
+    s.port, s.baudrate, s.timeout = port, baud, 0.05
     s.dtr = False
     s.rts = False
     s.open()
@@ -117,6 +117,7 @@ def main():
     ap.add_argument("--paced", action="store_true",
                     help="send in chunks timed into the gaps between background bursts")
     ap.add_argument("--chunk", type=int, default=4, help="bytes per paced chunk")
+    ap.add_argument("--baud", type=int, default=115200, help="host baud; chip baud = clock / 86")
     ap.add_argument("--note", default="")
     ap.add_argument("--out", default=str(HERE / "results"))
     a = ap.parse_args()
@@ -134,12 +135,14 @@ def main():
     log = open(out / f"uart-{stamp}.jsonl", "w")
     print(f"Logging to {out / f'uart-{stamp}.jsonl'}")
     log.write(json.dumps({"time": dt.datetime.now().isoformat(), "note": a.note, "mode": a.mode}) + "\n")
-    s = open_port(a.port)
+    s = open_port(a.port, a.baud)
 
     if a.mode == "idle":
         data = read_for(s, a.seconds)
         other = groups_not_background(data)
-        print(f"{len(data)} bytes in {a.seconds:.0f} s, {data.count(BACKGROUND)} background groups, "
+        n_bg = data.count(BACKGROUND)
+        period = f", one every {a.seconds / n_bg * 1000:.2f} ms" if n_bg else ""
+        print(f"{len(data)} bytes in {a.seconds:.0f} s at {a.baud} baud, {n_bg} background groups{period}, "
               f"{len(other)} other chunks: {other[:10]}")
         log.write(json.dumps({"idle_s": a.seconds, "rx": data.hex()}) + "\n")
         return
