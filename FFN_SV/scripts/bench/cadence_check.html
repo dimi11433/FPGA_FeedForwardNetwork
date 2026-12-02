@@ -80,7 +80,9 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule)
     <dt>JTAG output</dt><dd><span class="bad">No response.</span> TDO (26) and TDO_EN (31) never move. IR capture reads <code>0000</code> instead of the fixed <code>01</code>; IDCODE reads <code>0x00000000</code> instead of <code>0x1FF00001</code> (230 reads after the wiring was verified).</dd>
     <dt>UART input</dt><dd><span class="good">Clean on pin 4</span> (tied to 9): 28-byte frames decode with no errors when sent between the stray bursts.</dd>
     <dt>UART output</dt><dd><span class="bad">No reply to T1–T6</span> (0 of 100+ requests). The chip sends <code>0A 00 00 00</code> about every 3.5 ms with no input, including with RX held high through 10 kΩ. In our RTL, TX can only fire after a full 28-byte frame.</dd>
-    <dt>Power, clock, reset</dt><dd>Core 1.79 V at about 640 µA, clean 10 MHz on pin 13, RST_N active low and working (TX stops while held).</dd>
+    <dt>Bench method</dt><dd><span class="good">Correct in simulation.</span> Replaying the Nano's exact JTAG bit sequence against the GitHub RTL reads IDCODE <code>0x1FF00001</code>, passes BYPASS, and pulses TDO_EN. The same sequence gets nothing from the chip.</dd>
+    <dt>Power, clock, reset</dt><dd>Core 1.79 V at about 640 µA, clean 10 MHz on pin 13. RST_N works: holding it low for 3 s silences TX within 0.1 s.</dd>
+    <dt>After a clean reset</dt><dd><span class="bad">TX restarts immediately</span> with the same <code>0A 00 00 00</code> stream at the same rate, identical across repeated resets, with nothing sent to RX. The behavior is deterministic, but it does not match the RTL.</dd>
   </dl>
 </section>
 
@@ -172,7 +174,7 @@ e32714d42ef5bf798ef29e1e489dd1b6  My_Impl/Stage1/bf16-LUT.sv
 <section>
   <h2>6. Symptoms to explain</h2>
   <div class="callout">
-    <p><strong>Stray output.</strong> TX sends <code>0A 00 00 00</code> about every 3.5 ms with no input and with RX held high. In the GitHub RTL, the transmitter only starts after <code>uart_wrapper</code> receives 28 bytes and the FFN raises <code>done</code>. What in the netlist could make <code>done</code> or <code>tx_dv</code> fire on its own, and why would y0 be <code>0x000A</code> instead of 0 after reset?</p>
+    <p><strong>Stray output.</strong> TX sends <code>0A 00 00 00</code> about every 3.5 ms with no input and with RX held high. It starts again right after every reset release, the same way each time. In the GitHub RTL, the transmitter only starts after <code>uart_wrapper</code> receives 28 bytes and the FFN raises <code>done</code>. What in the netlist could make <code>done</code> or <code>tx_dv</code> fire on its own, and why would y0 be <code>0x000A</code> instead of 0 after reset?</p>
   </div>
   <div class="callout">
     <p><strong>Silent JTAG.</strong> With correct TCK, TMS, TDI and TRST_N at the pins, TDO_EN should pulse during every shift and IR capture should always return <code>01</code>. Neither happens. Does anything in the netlist or pad ring stop the TAP from seeing these pins or driving pins 26 and 31?</p>
