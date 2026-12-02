@@ -75,6 +75,28 @@ def open_port(port):
     return s
 
 
+def paced_send(s, data, chunk=4, timeout=2.0):
+    """Send `data` in small chunks, each right after a background burst ends,
+    so no request byte overlaps the chip's own TX (TX->RX coupling corrupts it).
+    The chip's frame assembler only counts bytes, so gaps between chunks are fine.
+    Returns the bytes received while sending."""
+    seen, i, buf, end = bytearray(), 0, bytearray(), time.monotonic() + timeout
+    while i < len(data) and time.monotonic() < end:
+        n = s.in_waiting
+        if n:
+            got = s.read(n)
+            seen += got
+            buf += got
+            if buf.endswith(BACKGROUND):          # a burst just finished: send now
+                s.write(data[i:i + chunk])
+                s.flush()
+                i += chunk
+                buf.clear()
+    if i < len(data):
+        raise RuntimeError(f"paced send timed out after {i} bytes (no background bursts seen?)")
+    return bytes(seen)
+
+
 def read_for(s, seconds):
     end, buf = time.monotonic() + seconds, bytearray()
     while time.monotonic() < end:
@@ -92,6 +114,9 @@ def main():
     ap.add_argument("--pre", type=float, default=0.5, help="seconds recorded before each request")
     ap.add_argument("--post", type=float, default=1.0, help="seconds recorded after each request")
     ap.add_argument("--seconds", type=float, default=10.0, help="idle listen time")
+    ap.add_argument("--paced", action="store_true",
+                    help="send in chunks timed into the gaps between background bursts")
+    ap.add_argument("--chunk", type=int, default=4, help="bytes per paced chunk")
     ap.add_argument("--note", default="")
     ap.add_argument("--out", default=str(HERE / "results"))
     a = ap.parse_args()
@@ -127,9 +152,13 @@ def main():
             s.reset_input_buffer()
             pre = read_for(s, a.pre)
             t_send = time.monotonic()
-            s.write(fr)
-            s.flush()
-            post = read_for(s, a.post)
+            during = b""
+            if a.paced:
+                during = paced_send(s, fr, chunk=a.chunk)
+            else:
+                s.write(fr)
+                s.flush()
+            post = during + read_for(s, a.post)
             found = expect in post
             offset = post.find(expect)
             other = groups_not_background(post)
@@ -137,7 +166,7 @@ def main():
             print(f"{n} {desc:<11} expect {expect.hex(' ')}  -> {verdict}"
                   f"{f' at byte {offset}' if found else ''};  new chunks after send: {other[:6]}"
                   f"  (bg before/after: {pre.count(BACKGROUND)}/{post.count(BACKGROUND)})")
-            rec = {"run": r, "case": n, "sent": fr.hex(), "expect": exp, "found": found, "offset": offset,
+            rec = {"run": r, "case": n, "during_len": len(during), "sent": fr.hex(), "expect": exp, "found": found, "offset": offset,
                    "pre": pre.hex(), "post": post.hex(), "other_after": other, "t_send": t_send}
             log.write(json.dumps(rec) + "\n")
             log.flush()
