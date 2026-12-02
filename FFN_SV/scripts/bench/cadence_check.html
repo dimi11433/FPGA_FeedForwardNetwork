@@ -1,0 +1,208 @@
+<title>Tapeout vs GitHub Check</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: single reading column, numbered question list teammates answer by number; pin table scrolls on its own. */
+:root {
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --ink: #1b2229;
+  --muted: #5b6670;
+  --rule: #dde2e6;
+  --accent: #a8541f;   /* bond-wire copper */
+  --accent-soft: #f3e6dc;
+  --flag: #b42318;
+  --ok: #2f6f4f;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #13171b; --surface: #1b2127; --ink: #e5e9ec; --muted: #9aa5ae; --rule: #2c343b;
+    --accent: #e0915c; --accent-soft: #33261d; --flag: #f07a6e; --ok: #7cc6a0; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #13171b; --surface: #1b2127; --ink: #e5e9ec; --muted: #9aa5ae; --rule: #2c343b;
+  --accent: #e0915c; --accent-soft: #33261d; --flag: #f07a6e; --ok: #7cc6a0; color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+main { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+header { display: flex; flex-direction: column; gap: 10px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 32px; line-height: 1.2; margin: 0; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 20px; margin: 0; font-weight: 600; text-wrap: balance; }
+p { margin: 0; max-width: 65ch; }
+.lede { color: var(--muted); font-size: 17px; }
+section { display: flex; flex-direction: column; gap: 14px; }
+code, .mono { font-family: var(--mono); font-size: .9em; }
+.facts { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 8px 20px; margin: 0; }
+.facts dt { color: var(--muted); font-size: 14px; }
+.facts dd { margin: 0; min-width: 0; }
+.bad { color: var(--flag); font-weight: 500; }
+.good { color: var(--ok); font-weight: 500; }
+ol.q { margin: 0; padding: 0; list-style: none; counter-reset: q var(--start, 0); display: flex; flex-direction: column; gap: 14px; }
+ol.q > li { counter-increment: q; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 4px; }
+ol.q > li::before { content: "Q" counter(q); font-family: var(--mono); font-weight: 500; color: var(--accent); padding-top: 1px; }
+ol.q > li > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.why { color: var(--muted); font-size: 14px; }
+.scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+pre { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.55; padding: 14px 16px; white-space: pre; }
+.callout { background: var(--accent-soft); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.copy { align-self: flex-start; font: 500 13px var(--sans); color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+.copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ul.send { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 6px; }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); padding-top: 14px; }
+@media (max-width: 520px) { .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; } .facts dd { margin-bottom: 8px; } h1 { font-size: 26px; } }
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">EECE 482 · BF16 FFN chip · bench session Dec 2, 2026</div>
+  <h1>Tapeout vs GitHub Check</h1>
+  <p class="lede">The chip ignores correct input on both its JTAG port and its UART. The bench wiring is now verified, so the next suspect is a difference between the GitHub RTL we test against and what was actually taped out. Please answer each question by its number.</p>
+</header>
+
+<section>
+  <h2>What the bench shows</h2>
+  <dl class="facts">
+    <dt>JTAG inputs</dt><dd><span class="good">Verified at the chip pins</span> on the scope: TCK (24), TMS (32), TDI (25), TRST_N (33) all switch 0 to 3.3 V with the correct IEEE 1149.1 pattern.</dd>
+    <dt>JTAG output</dt><dd><span class="bad">No response.</span> TDO (26) and TDO_EN (31) never move. IR capture reads <code>0000</code> instead of the fixed <code>01</code>; IDCODE reads <code>0x00000000</code> instead of <code>0x1FF00001</code> (230 reads after the wiring was verified).</dd>
+    <dt>UART input</dt><dd><span class="good">Clean on pin 4</span> (tied to 9): 28-byte frames decode with no errors when sent between the stray bursts.</dd>
+    <dt>UART output</dt><dd><span class="bad">No reply to T1–T6</span> (0 of 100+ requests). The chip sends <code>0A 00 00 00</code> about every 3.5 ms with no input, including with RX held high through 10 kΩ. In our RTL, TX can only fire after a full 28-byte frame.</dd>
+    <dt>Power, clock, reset</dt><dd>Core 1.79 V at about 640 µA, clean 10 MHz on pin 13, RST_N active low and working (TX stops while held).</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>1. Is the taped-out RTL the same as GitHub?</h2>
+  <ol class="q" style="--start: 0">
+    <li><div><strong>Which commit or source folder was synthesized for tapeout?</strong> We test against GitHub <code>main</code> at <code>68b5661</code> (Apr 15, 2026).<span class="why">If the netlist came from a different snapshot, everything below may differ.</span></div></li>
+    <li><div><strong>Run md5 on the Cadence copies of these files and compare with our hashes below.</strong> List every file that differs, and send the diff for any that do.<span class="why">On Linux: <code>md5sum &lt;files&gt;</code>.</span></div></li>
+    <li><div><strong>What is the top module in the final netlist, and what is its port list?</strong> We expect <code>asic_top</code> with clk, rst_n, uart_rxd, uart_txd, tck, tms, trst_n, tdi, tdo, tdo_en, scan_in, scan_out, scan_en, test_mode.</div></li>
+    <li><div><strong>Were there any ECOs or hand edits</strong> to the netlist or layout after synthesis?</div></li>
+  </ol>
+  <div class="scroll"><pre id="hashes">f9b1e86e9c68b72250f200a94d23150f  asic_top.sv
+8cdf32f34c491660ddc785c709ae3c69  main_top.sv
+51f0cee74e43a3054504b57e8d9386ce  JTAG/jtag_tap.sv
+99abc6bcf0cf32a000fde83835aaed15  JTAG/jtag_top.sv
+2ce8082d2e4e0bc0e2988e79469f9c4f  JTAG/jtag_debug_regs.sv
+18186ff1eb7c0db74776d49a0200fcbe  uart/uart_rx.sv
+e561d2e0feac377263c9df350adbe080  uart/uart_tx.sv
+627e0208eb6b08e1bc116f06c17b4545  uart/uart_wrapper.sv
+67e4efe2b9d7948a33eefbb10b870a72  uart/uart_wrapper_tx.sv
+bba31a07cc2745d48f9a8059647a5d60  My_Impl/top_level/top.sv
+6be4b12629b662e1671bd91f98798317  My_Impl/MatMul/main_mac_modules/8mac.sv
+f7ebb621369a4f1611e65a4f84c3981d  My_Impl/MatMul/add-mul-modules/fp32_mul.sv
+d3b9452466da9aa212fe7f7333c94080  My_Impl/MatMul/add-mul-modules/fp32_add.sv
+dca327a873e7cf5e6616200fc855633d  My_Impl/Stage1/st1.sv
+e32714d42ef5bf798ef29e1e489dd1b6  My_Impl/Stage1/bf16-LUT.sv
+6c5620c78d860f2c529a88a2da8eea2c  My_Impl/Stage1/gelu-LUT.sv</pre></div>
+  <button class="copy" id="copyHashes" type="button">Copy hashes</button>
+</section>
+
+<section>
+  <h2>2. Pad ring and pin map</h2>
+  <ol class="q" style="--start: 4">
+    <li><div><strong>For every package pin, which pad cell and which top-level port is it connected to?</strong> An export from Innovus is ideal. The pins below matter most; please confirm each.</div></li>
+    <li><div><strong>Input pads:</strong> what is the input-enable (IE) pin tied to, and are internal pull-up or pull-down options enabled? <strong>Output pads:</strong> what drives the output-enable? For the TDO pad, is the output enable tied on or driven by <code>tdo_en</code>?<span class="why">An input pad with IE tied off would explain inputs that reach the pin but never reach the logic.</span></div></li>
+    <li><div><strong>Redundant UART pads:</strong> are pins 4 and 9 both connected to <code>uart_rxd</code>, and pins 1 and 3 both to <code>uart_txd</code>? If two pads feed one input, how are they combined?</div></li>
+    <li><div><strong>Where does <code>test_mode</code> go?</strong> It is a port on <code>asic_top</code> but is not on our pin map. Is it tied high, tied low, or left floating?<span class="why">If test_mode is active, scan muxes could disconnect the functional logic.</span></div></li>
+    <li><div><strong>Which I/O pad library and supply are used,</strong> and what are the input VIH and VIL limits? We drive 0 to 3.3 V.</div></li>
+  </ol>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Pin</th><th>Our pin map</th><th>Pad cell</th><th>Port in netlist</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>uart_txd_2</td><td></td><td></td></tr>
+        <tr><td class="num">3</td><td>uart_txd</td><td></td><td></td></tr>
+        <tr><td class="num">4</td><td>uart_rxd_2</td><td></td><td></td></tr>
+        <tr><td class="num">9</td><td>uart_rxd</td><td></td><td></td></tr>
+        <tr><td class="num">13</td><td>clk</td><td></td><td></td></tr>
+        <tr><td class="num">24</td><td>tck</td><td></td><td></td></tr>
+        <tr><td class="num">25</td><td>tdi</td><td></td><td></td></tr>
+        <tr><td class="num">26</td><td>tdo</td><td></td><td></td></tr>
+        <tr><td class="num">31</td><td>tdo_en</td><td></td><td></td></tr>
+        <tr><td class="num">32</td><td>tms</td><td></td><td></td></tr>
+        <tr><td class="num">33</td><td>trst_n</td><td></td><td></td></tr>
+        <tr><td class="num">37</td><td>rst_n</td><td></td><td></td></tr>
+        <tr><td class="num">43</td><td>SE (scan_en)</td><td></td><td></td></tr>
+        <tr><td class="num">10 / 36</td><td>scan_out / scan_in</td><td></td><td></td></tr>
+        <tr><td class="num">14 / 20 / 21 / 42</td><td>dft_sdi_1 / dft_sdi_2 / dft_sdo_1 / dft_sdo_2</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>3. Scan and test logic</h2>
+  <ol class="q" style="--start: 9">
+    <li><div><strong>Which flops were put on scan chains,</strong> including the JTAG (TCK-domain) flops? Were any clock muxes inserted, and what selects them (<code>test_mode</code>, <code>scan_en</code>, something else)?</div></li>
+    <li><div><strong>With SE (pin 43) at 0 V and test_mode as tied, is the chip guaranteed to be in functional mode?</strong></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>4. Clock and reset</h2>
+  <ol class="q" style="--start: 11">
+    <li><div><strong>Is there anything between pin 13 and the core flops:</strong> clock gating cells, muxes, or dividers? Is the UART bit timing still 86 clocks per bit (115200 baud at 10 MHz)?</div></li>
+    <li><div><strong>Does the reset path still match the RTL:</strong> rst_n active low through the two-flop synchronizer, and trst_n reaching the JTAG TAP flops directly?</div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>5. Verification evidence</h2>
+  <ol class="q" style="--start: 13">
+    <li><div><strong>Was gate-level simulation run on the final netlist</strong> (post-synthesis or post-layout, with SDF)? With which testbench, and did it pass? If not, can you run <code>asic_top_jtag_tb.sv</code> on the netlist? It checks IDCODE <code>0x1FF00001</code>, BYPASS, the JTAG debug registers, and a full UART request and reply.</div></li>
+    <li><div><strong>Are LVS and DRC clean, including the pad ring?</strong> Send any warnings about unconnected ports, floating inputs, or pads with no net.</div></li>
+    <li><div><strong>Did synthesis remove any logic?</strong> Check Genus for "removed unloaded" or "constant" flop messages, and report the cell count for the <code>u_jtag</code> and <code>u_ffn</code> instances so we know the JTAG and UART logic exist in the final netlist.</div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>6. Symptoms to explain</h2>
+  <div class="callout">
+    <p><strong>Stray output.</strong> TX sends <code>0A 00 00 00</code> about every 3.5 ms with no input and with RX held high. In the GitHub RTL, the transmitter only starts after <code>uart_wrapper</code> receives 28 bytes and the FFN raises <code>done</code>. What in the netlist could make <code>done</code> or <code>tx_dv</code> fire on its own, and why would y0 be <code>0x000A</code> instead of 0 after reset?</p>
+  </div>
+  <div class="callout">
+    <p><strong>Silent JTAG.</strong> With correct TCK, TMS, TDI and TRST_N at the pins, TDO_EN should pulse during every shift and IR capture should always return <code>01</code>. Neither happens. Does anything in the netlist or pad ring stop the TAP from seeing these pins or driving pins 26 and 31?</p>
+  </div>
+</section>
+
+<section>
+  <h2>What to send back</h2>
+  <ul class="send">
+    <li>Answers to Q1–Q15, by number.</li>
+    <li>The md5 list for the Cadence copies of the files above, plus diffs for any that differ.</li>
+    <li>The pad list export (pin, pad cell, net), even if it is a raw text dump.</li>
+    <li>The gate-level simulation log, if one exists.</li>
+    <li>The Genus and Innovus warning lists for unconnected, floating, or removed logic.</li>
+  </ul>
+</section>
+
+<footer>Bench scripts, the Nano JTAG sketch, and every run log are on branch <span class="mono">bringup/jtag-bench</span> in FPGA_FeedForwardNetwork, under <span class="mono">FFN_SV/scripts/bench/</span>.</footer>
+</main>
+
+<script>
+document.getElementById("copyHashes").addEventListener("click", function () {
+  var btn = this, text = document.getElementById("hashes").textContent;
+  function selectFallback() {
+    var r = document.createRange(); r.selectNodeContents(document.getElementById("hashes"));
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    btn.textContent = "Selected, press Copy";
+  }
+  try {
+    navigator.clipboard.writeText(text).then(function () { btn.textContent = "Copied"; }, selectFallback);
+  } catch (e) { selectFallback(); }
+});
+</script>
