@@ -1,0 +1,7 @@
+{"time": "2026-12-03T18:08:01.572876", "note": "chip 2 quiet, full ladder unpaced, 1.8V", "mode": "tests"}
+{"run": 0, "case": "T1", "during_len": 0, "sent": "00000000000000000000000000000000000000000000000000000000", "expect": "00000000", "found": false, "offset": -1, "pre": "", "post": "", "other_after": [], "t_send": 263235.304606333}
+{"run": 0, "case": "T2", "during_len": 0, "sent": "000000000000000000000000000000000000000000000000803f00c0", "expect": "803f00c0", "found": false, "offset": -1, "pre": "", "post": "", "other_after": [], "t_send": 263238.867959833}
+{"run": 0, "case": "T3", "during_len": 0, "sent": "000000000000000000000000000000000000000000000000003f4040", "expect": "003f4040", "found": false, "offset": -1, "pre": "", "post": "", "other_after": [], "t_send": 263242.441353791}
+{"run": 0, "case": "T4", "during_len": 0, "sent": "0000000000000000803f00000000000000000000803f00c100000000", "expect": "563f0000", "found": false, "offset": -1, "pre": "", "post": "", "other_after": [], "t_send": 263245.993403041}
+{"run": 0, "case": "T5", "during_len": 0, "sent": "0000000000000000803f00000000803f0000000000c100c1003f4040", "expect": "003f4040", "found": false, "offset": -1, "pre": "", "post": "", "other_after": [], "t_send": 263249.538399708}
+{"run": 0, "case": "T6", "during_len": 0, "sent": "803f00000000803f803f00000000803f803f00c10000000000000000", "expect": "563f0000", "found": false, "offset": -1, "pre": "", "post": "", "other_after": [], "t_send": 263253.099697666}

@@ -1,0 +1,4 @@
+{"time": "2026-12-03T17:34:19.777408", "note": "chip 2 quiet after 9/4 retie, unpaced T2", "mode": "tests"}
+{"run": 0, "case": "T2", "during_len": 0, "sent": "000000000000000000000000000000000000000000000000803f00c0", "expect": "803f00c0", "found": false, "offset": -1, "pre": "", "post": "", "other_after": [], "t_send": 261213.499788333}
+{"run": 1, "case": "T2", "during_len": 0, "sent": "000000000000000000000000000000000000000000000000803f00c0", "expect": "803f00c0", "found": false, "offset": -1, "pre": "", "post": "", "other_after": [], "t_send": 261217.054429458}
+{"run": 2, "case": "T2", "during_len": 0, "sent": "000000000000000000000000000000000000000000000000803f00c0", "expect": "803f00c0", "found": false, "offset": -1, "pre": "", "post": "", "other_after": [], "t_send": 261220.611163333}

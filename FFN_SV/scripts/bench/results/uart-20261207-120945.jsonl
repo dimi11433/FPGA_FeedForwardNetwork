@@ -1,0 +1,8 @@
+{"time": "2026-12-07T12:09:45.117513", "note": "Dec 7 new module, single-byte probe", "mode": "byteprobe"}
+{"sent": "00", "answers": [["0a 00 00 00", 136]]}
+{"sent": "ff", "answers": [["0a 00 00 00", 183]]}
+{"sent": "55", "answers": [["0a 00 00 00", 142], ["02 00 00 00", 2]]}
+{"sent": "aa", "answers": [["0a 00 00 00", 136]]}
+{"sent": "0a", "answers": [["0a 00 00 00", 167]]}
+{"sent": "02", "answers": [["0a 00 00 00", 193]]}
+{"sent": "80", "answers": [["0a 00 00 00", 149], ["02 00 00 00", 2]]}
