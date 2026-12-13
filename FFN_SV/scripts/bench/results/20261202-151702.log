@@ -1,0 +1,13 @@
+[    0.000s] note   Session 4; reset experiment: hold RST_N low 3 s via D6, release, watch UART 8 s
+[    0.000s] info   mode=run nano=/dev/cu.usbserial-110 uart=/dev/cu.usbserial-0001
+[    2.706s] nano   FFN JTAG helper ready. All lines released. Type help.
+[    2.707s] send   line rst 0
+[    3.230s] nano   > line rst 0
+[    3.230s] nano   Held low (expect < 0.4 V).
+[    6.235s] send   line rst 1
+[    6.749s] nano   > line rst 1
+[    6.749s] nano   Released (expect ~3.3 V).
+[   17.759s] send   release
+[   18.274s] nano   > release
+[   18.274s] nano   All lines released.
+[   18.409s] info   UART bytes received from chip: 0

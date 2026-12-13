@@ -1,0 +1,45 @@
+[    0.000s] note   Session 4; D6 now wired to pin 37; chipreset then JTAG bringup
+[    0.000s] info   mode=run nano=/dev/cu.usbserial-110 uart=None
+[    2.629s] nano   FFN JTAG helper ready. All lines released. Type help.
+[    2.630s] send   chipreset
+[    3.248s] nano   > chipreset
+[    3.248s] nano   RST_N pulsed low for 100 ms.
+[    4.253s] send   trst 0
+[    4.770s] nano   > trst 0
+[    4.770s] nano   TRST_N held LOW (TAP in reset).
+[    5.772s] send   trst 1
+[    6.287s] nano   > trst 1
+[    6.287s] nano   TRST_N released (high).
+[    7.292s] send   control 0
+[    7.813s] nano   > control 0
+[    7.813s] nano   CONTROL was force_start=0 force_reset=0   now written: 0
+[    8.816s] send   idcode
+[    9.337s] nano   > idcode
+[    9.337s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[    9.337s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   10.339s] send   bypass
+[   10.853s] nano   > bypass
+[   10.853s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   10.853s] nano   BYPASS sent 0xA5C3, got 0x0000  FAIL (expected input shifted by one bit)
+[   11.856s] send   status 3
+[   12.579s] nano   > status 3
+[   12.579s] nano   STATUS 0x0000  ready=0 done=0 ffn_start=0 rx_dv=0 tx_dv=0 tx_busy=0 state=0
+[   12.579s] nano   STATUS 0x0000  ready=0 done=0 ffn_start=0 rx_dv=0 tx_dv=0 tx_busy=0 state=0
+[   12.579s] nano   STATUS 0x0000  ready=0 done=0 ffn_start=0 rx_dv=0 tx_dv=0 tx_busy=0 state=0
+[   13.582s] send   pipe
+[   14.100s] nano   > pipe
+[   14.100s] nano   mac_out   : 0x0000 0x0000
+[   14.100s] nano   gelu_out  : 0x0000 0x0000
+[   14.100s] nano   mac_out_2 : 0x0000 0x0000
+[   14.100s] nano   y         : 0x0000 0x0000
+[   14.100s] nano   y as UART bytes (low byte first): 00 00 00 00
+[   15.105s] send   in
+[   15.626s] nano   > in
+[   15.626s] nano   W1 : 0x0000 0x0000 0x0000 0x0000
+[   15.626s] nano   W2 : 0x0000 0x0000 0x0000 0x0000
+[   15.626s] nano   x  : 0x0000 0x0000
+[   15.626s] nano   b1 : 0x0000 0x0000
+[   15.626s] nano   b2 : 0x0000 0x0000
+[   16.632s] send   release
+[   17.142s] nano   > release
+[   17.142s] nano   All lines released.

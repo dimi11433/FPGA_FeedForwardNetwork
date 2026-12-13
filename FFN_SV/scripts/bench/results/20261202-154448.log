@@ -1,0 +1,26 @@
+[    0.000s] note   Session 4; Test 1 bonus: 10k pull-ups to 3.3V on pins 26 and 31 (both read 39 mV)
+[    0.000s] info   mode=run nano=/dev/cu.usbserial-110 uart=None
+[    2.627s] nano   FFN JTAG helper ready. All lines released. Type help.
+[    2.628s] send   tdo
+[    3.153s] nano   > tdo
+[    3.153s] nano   TDO at the pin: 0.04 V
+[    4.159s] send   trst 0
+[    4.673s] nano   > trst 0
+[    4.673s] nano   TRST_N held LOW (TAP in reset).
+[    5.677s] send   trst 1
+[    6.193s] nano   > trst 1
+[    6.193s] nano   TRST_N released (high).
+[    7.194s] send   idcode
+[    7.709s] nano   > idcode
+[    7.709s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[    7.709s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[    8.713s] send   bypass
+[    9.231s] nano   > bypass
+[    9.231s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[    9.231s] nano   BYPASS sent 0xA5C3, got 0x0000  FAIL (expected input shifted by one bit)
+[   10.235s] send   tdo
+[   10.754s] nano   > tdo
+[   10.754s] nano   TDO at the pin: 0.04 V
+[   11.759s] send   release
+[   12.281s] nano   > release
+[   12.281s] nano   All lines released.

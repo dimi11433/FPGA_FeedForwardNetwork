@@ -1,0 +1,622 @@
+<title>FFN Chip Bring-Up Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column; status first, then wiring, findings, and an ordered test plan with if/then outcomes. */
+:root {
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --ink: #1b2229;
+  --muted: #5b6670;
+  --rule: #dde2e6;
+  --accent: #a8541f;      /* bond-wire copper */
+  --accent-soft: #f3e6dc;
+  --bad: #b42318;  --bad-soft: #fbe9e7;
+  --ok: #2f6f4f;   --ok-soft: #e4f1ea;
+  --wait: #6b5a12; --wait-soft: #f5efd6;
+  --c-core: #c62828; --c-io: #a87a06; --c-gnd: #6b7680; --c-gndio: #3d6fb6;
+  --c-drive: #d0681a; --c-out: #2e8b57; --c-open: #b9c1c8;
+  --chip: #262d33; --chip-edge: #11161a; --chip-ink: #eef1f3; --chip-sub: #9aa6af;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #13171b; --surface: #1b2127; --ink: #e5e9ec; --muted: #9aa5ae; --rule: #2c343b;
+    --accent: #e0915c; --accent-soft: #33261d;
+    --bad: #f07a6e; --bad-soft: #3a1f1c; --ok: #7cc6a0; --ok-soft: #1b3127; --wait: #e0c768; --wait-soft: #332d16;
+    --c-core: #ef6b5f; --c-io: #e6c34a; --c-gnd: #8e9aa4; --c-gndio: #7aa7e6;
+    --c-drive: #f0a35e; --c-out: #6fd39b; --c-open: #4a545d;
+    --chip: #2b333a; --chip-edge: #46515b; --chip-ink: #e9edf0; --chip-sub: #9aa6af;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #13171b; --surface: #1b2127; --ink: #e5e9ec; --muted: #9aa5ae; --rule: #2c343b;
+  --accent: #e0915c; --accent-soft: #33261d;
+  --bad: #f07a6e; --bad-soft: #3a1f1c; --ok: #7cc6a0; --ok-soft: #1b3127; --wait: #e0c768; --wait-soft: #332d16;
+  --c-core: #ef6b5f; --c-io: #e6c34a; --c-gnd: #8e9aa4; --c-gndio: #7aa7e6;
+  --c-drive: #f0a35e; --c-out: #6fd39b; --c-open: #4a545d;
+  --chip: #2b333a; --chip-edge: #46515b; --chip-ink: #e9edf0; --chip-sub: #9aa6af;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+main { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; }
+header { display: flex; flex-direction: column; gap: 10px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 34px; line-height: 1.15; margin: 0; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 21px; margin: 0; font-weight: 600; text-wrap: balance; }
+h3 { font-size: 17px; margin: 0; font-weight: 600; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); font-size: 17px; }
+section { display: flex; flex-direction: column; gap: 14px; }
+code, .mono { font-family: var(--mono); font-size: .9em; }
+.muted { color: var(--muted); }
+
+.pill { display: inline-block; font: 500 12px var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.bad { color: var(--bad); background: var(--bad-soft); }
+.pill.ok { color: var(--ok); background: var(--ok-soft); }
+.pill.wait { color: var(--wait); background: var(--wait-soft); }
+.pill.next { color: var(--accent); background: var(--accent-soft); }
+
+.status { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.status article { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.status .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.group td { background: var(--bg); font-weight: 600; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+.flag { color: var(--bad); font-weight: 500; }
+
+ol.findings { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 10px; }
+ol.findings li { padding-left: 4px; }
+ol.findings strong { font-weight: 600; }
+
+ol.plan { margin: 0; padding: 0; list-style: none; counter-reset: t; display: flex; flex-direction: column; gap: 16px; }
+ol.plan > li { counter-increment: t; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+ol.plan .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+ol.plan .top h3::before { content: counter(t, upper-alpha) ". "; color: var(--accent); font-family: var(--mono); }
+ol.plan .q { font-style: italic; color: var(--muted); }
+ol.plan ol.steps { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 4px; }
+.outcomes { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 6px 16px; font-size: 15px; border-top: 1px solid var(--rule); padding-top: 10px; }
+.outcomes dt { font-weight: 500; }
+.outcomes dd { margin: 0; color: var(--muted); }
+
+.flow { display: flex; flex-direction: column; gap: 8px; }
+.flow div { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.flow div:last-child { border-bottom: 0; }
+.flow b { font-weight: 600; }
+
+.figure { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); padding: 12px; }
+.stick { display: block; width: 100%; min-width: 780px; height: auto; font-family: var(--sans); }
+.s-chip { fill: var(--chip); stroke: var(--chip-edge); stroke-width: 1.5; }
+.s-dot { fill: var(--chip-ink); }
+.s-chiptitle { fill: var(--chip-ink); font: 600 18px var(--sans); }
+.s-chipsub { fill: var(--chip-sub); font: 500 12px var(--mono); }
+.s-num { fill: var(--chip-ink); font: 500 12px var(--mono); }
+.s-name { fill: var(--chip-ink); font: 400 12px var(--mono); }
+.s-faded { opacity: .45; }
+.s-cap { fill: var(--muted); font: 500 12px var(--mono); letter-spacing: .04em; }
+.s-pin { stroke-width: 4; stroke-linecap: square; }
+.s-wire { stroke-width: 2; }
+.s-tag { fill: var(--ink); font: 400 12px var(--sans); }
+.k-opent { fill: var(--muted); }
+.k-flagt { fill: var(--bad); font-weight: 600; }
+.s-box { fill: var(--bg); stroke: var(--rule); }
+.s-boxt { fill: var(--ink); font: 600 14px var(--sans); }
+.s-boxs { fill: var(--muted); font: 400 11.5px var(--mono); }
+.s-lab { fill: var(--ink); font: 400 11px var(--sans); }
+.k-core { stroke: var(--c-core); fill: var(--c-core); }
+.k-io { stroke: var(--c-io); fill: var(--c-io); }
+.k-gnd { stroke: var(--c-gnd); fill: var(--c-gnd); }
+.k-gndio { stroke: var(--c-gndio); fill: var(--c-gndio); }
+.k-drive { stroke: var(--c-drive); fill: var(--c-drive); }
+.k-out { stroke: var(--c-out); fill: var(--c-out); }
+.k-open, .k-nc { stroke: var(--c-open); fill: var(--c-open); }
+.k-flag { stroke: var(--bad); fill: var(--bad); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 18px; height: 4px; border-radius: 2px; display: inline-block; }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); padding-top: 14px; display: flex; flex-direction: column; gap: 4px; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 620px) {
+  .status { grid-template-columns: minmax(0, 1fr); }
+  .outcomes, .flow div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .outcomes dd { margin-bottom: 8px; }
+  h1 { font-size: 27px; }
+}
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">EECE 482 · Team Transformers · BF16 FFN chip · updated Dec 3, 2026</div>
+  <h1>FFN Chip Bring-Up Board</h1>
+  <p class="lede">Where the chip stands after Sessions 1–4, how the board is wired right now, what each test has shown, and the order of the remaining tests with what each result would mean.</p>
+</header>
+
+<section>
+  <h2>Where we are</h2>
+  <div class="status">
+    <article>
+      <div class="head"><h3>JTAG (pins 24–26, 31–33)</h3><span class="pill bad">No response</span></div>
+      <p>All JTAG inputs reach the board pins correctly, but <strong>pin 24 (TCK) reads open</strong> in the diode test. The chip never gets its JTAG clock, so TDO and TDO_EN stay at their reset value of 0.</p>
+      <p class="muted">Next: reseat the chip and re-test pin 24 (Test A).</p>
+    </article>
+    <article>
+      <div class="head"><h3>UART (pins 1, 3, 4, 9)</h3><span class="pill bad">No reply to T1–T6</span></div>
+      <p>The chip runs and sends <code>0A 00 00 00</code> on its own after every reset. Clean requests arrive at the pins but get no answer. All UART pins are physically connected.</p>
+      <p class="muted">Next: clock and voltage sweep (Test B), and the tapeout files from Dr. Khan.</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Board layout</h2>
+  <p class="muted">Each pin is drawn as a stick, colored by what it connects to. Pin 1 is at the top left, marked by the dot. This matches the pin slides in the deck.</p>
+  <div class="figure">
+<svg class="stick" viewBox="0 0 1020 724" role="img" aria-labelledby="stickTitle stickDesc" xmlns="http://www.w3.org/2000/svg">
+<title id="stickTitle">QFN44 pin connections</title>
+<desc id="stickDesc">Pins 1 to 22 down the left side and 44 to 23 down the right side, each with what it is wired to on the breadboard.</desc>
+<text class="s-cap" x="515.0" y="26" text-anchor="middle">BF16 FFN chip · QFN44 · pin rows as on the socket adapter</text>
+<rect class="s-chip" x="405" y="60" width="220" height="624" rx="6"/>
+<circle class="s-dot" cx="419" cy="72" r="4"/>
+<text class="s-chiptitle" x="515.0" y="369" text-anchor="middle">BF16 FFN</text>
+<text class="s-chipsub" x="515.0" y="676" text-anchor="middle">TSMC · QFN44</text>
+<line class="s-pin k-open" x1="379" y1="84" x2="405" y2="84"/>
+<text class="s-num" x="415" y="88">1</text>
+<text class="s-name" x="439" y="88">uart_txd_2</text>
+<line class="s-wire k-open" x1="379" y1="84" x2="343" y2="84"/>
+<circle class="s-end k-open" cx="343" cy="84" r="3"/>
+<text class="s-tag k-opent" x="335" y="88" text-anchor="end">open · same stream as pin 3</text>
+<line class="s-pin k-nc" x1="625" y1="84" x2="651" y2="84"/>
+<text class="s-num s-faded" x="615" y="88" text-anchor="end">44</text>
+<text class="s-name s-faded" x="591" y="88" text-anchor="end">nc</text>
+<line class="s-pin k-nc" x1="379" y1="112" x2="405" y2="112"/>
+<text class="s-num s-faded" x="415" y="116">2</text>
+<text class="s-name s-faded" x="439" y="116">nc</text>
+<line class="s-pin k-gnd" x1="625" y1="112" x2="651" y2="112"/>
+<text class="s-num" x="615" y="116" text-anchor="end">43</text>
+<text class="s-name" x="591" y="116" text-anchor="end">SE</text>
+<line class="s-wire k-gnd" x1="651" y1="112" x2="687" y2="112"/>
+<circle class="s-end k-gnd" cx="687" cy="112" r="3"/>
+<text class="s-tag k-gndt" x="695" y="116">GND (normal mode)</text>
+<line class="s-pin k-out" x1="379" y1="140" x2="405" y2="140"/>
+<text class="s-num" x="415" y="144">3</text>
+<text class="s-name" x="439" y="144">uart_txd</text>
+<line class="s-wire k-out" x1="379" y1="140" x2="343" y2="140"/>
+<circle class="s-end k-out" cx="343" cy="140" r="3"/>
+<text class="s-tag k-outt" x="335" y="144" text-anchor="end">→ CP2102 RXD · scope CH2</text>
+<line class="s-pin k-open" x1="625" y1="140" x2="651" y2="140"/>
+<text class="s-num" x="615" y="144" text-anchor="end">42</text>
+<text class="s-name" x="591" y="144" text-anchor="end">dft_sdo_2</text>
+<line class="s-wire k-open" x1="651" y1="140" x2="687" y2="140"/>
+<circle class="s-end k-open" cx="687" cy="140" r="3"/>
+<text class="s-tag k-opent" x="695" y="144">open</text>
+<line class="s-pin k-drive" x1="379" y1="168" x2="405" y2="168"/>
+<text class="s-num" x="415" y="172">4</text>
+<text class="s-name" x="439" y="172">uart_rxd_2</text>
+<line class="s-wire k-drive" x1="379" y1="168" x2="343" y2="168"/>
+<circle class="s-end k-drive" cx="343" cy="168" r="3"/>
+<text class="s-tag k-drivet" x="335" y="172" text-anchor="end">tied to pin 9 · scope CH1</text>
+<line class="s-pin k-core" x1="625" y1="168" x2="651" y2="168"/>
+<text class="s-num" x="615" y="172" text-anchor="end">41</text>
+<text class="s-name" x="591" y="172" text-anchor="end">VDD</text>
+<line class="s-wire k-core" x1="651" y1="168" x2="687" y2="168"/>
+<circle class="s-end k-core" cx="687" cy="168" r="3"/>
+<text class="s-tag k-coret" x="695" y="172">1.8 V core</text>
+<line class="s-pin k-gnd" x1="379" y1="196" x2="405" y2="196"/>
+<text class="s-num" x="415" y="200">5</text>
+<text class="s-name" x="439" y="200">VSS</text>
+<line class="s-wire k-gnd" x1="379" y1="196" x2="343" y2="196"/>
+<circle class="s-end k-gnd" cx="343" cy="196" r="3"/>
+<text class="s-tag k-gndt" x="335" y="200" text-anchor="end">GND</text>
+<line class="s-pin k-io" x1="625" y1="196" x2="651" y2="196"/>
+<text class="s-num" x="615" y="200" text-anchor="end">40</text>
+<text class="s-name" x="591" y="200" text-anchor="end">VDD_IO</text>
+<line class="s-wire k-io" x1="651" y1="196" x2="687" y2="196"/>
+<circle class="s-end k-io" cx="687" cy="196" r="3"/>
+<text class="s-tag k-iot" x="695" y="200">3.3 V I/O</text>
+<line class="s-pin k-gndio" x1="379" y1="224" x2="405" y2="224"/>
+<text class="s-num" x="415" y="228">6</text>
+<text class="s-name" x="439" y="228">VSS_IO</text>
+<line class="s-wire k-gndio" x1="379" y1="224" x2="343" y2="224"/>
+<circle class="s-end k-gndio" cx="343" cy="224" r="3"/>
+<text class="s-tag k-gndiot" x="335" y="228" text-anchor="end">GND</text>
+<line class="s-pin k-gndio" x1="625" y1="224" x2="651" y2="224"/>
+<text class="s-num" x="615" y="228" text-anchor="end">39</text>
+<text class="s-name" x="591" y="228" text-anchor="end">VSS_IO</text>
+<line class="s-wire k-gndio" x1="651" y1="224" x2="687" y2="224"/>
+<circle class="s-end k-gndio" cx="687" cy="224" r="3"/>
+<text class="s-tag k-gndiot" x="695" y="228">GND</text>
+<line class="s-pin k-core" x1="379" y1="252" x2="405" y2="252"/>
+<text class="s-num" x="415" y="256">7</text>
+<text class="s-name" x="439" y="256">VDD</text>
+<line class="s-wire k-core" x1="379" y1="252" x2="343" y2="252"/>
+<circle class="s-end k-core" cx="343" cy="252" r="3"/>
+<text class="s-tag k-coret" x="335" y="256" text-anchor="end">1.8 V core</text>
+<line class="s-pin k-gnd" x1="625" y1="252" x2="651" y2="252"/>
+<text class="s-num" x="615" y="256" text-anchor="end">38</text>
+<text class="s-name" x="591" y="256" text-anchor="end">VSS</text>
+<line class="s-wire k-gnd" x1="651" y1="252" x2="687" y2="252"/>
+<circle class="s-end k-gnd" cx="687" cy="252" r="3"/>
+<text class="s-tag k-gndt" x="695" y="256">GND</text>
+<line class="s-pin k-io" x1="379" y1="280" x2="405" y2="280"/>
+<text class="s-num" x="415" y="284">8</text>
+<text class="s-name" x="439" y="284">VDD_IO</text>
+<line class="s-wire k-io" x1="379" y1="280" x2="343" y2="280"/>
+<circle class="s-end k-io" cx="343" cy="280" r="3"/>
+<text class="s-tag k-iot" x="335" y="284" text-anchor="end">3.3 V I/O</text>
+<line class="s-pin k-drive" x1="625" y1="280" x2="651" y2="280"/>
+<text class="s-num" x="615" y="284" text-anchor="end">37</text>
+<text class="s-name" x="591" y="284" text-anchor="end">rst_n</text>
+<line class="s-wire k-drive" x1="651" y1="280" x2="687" y2="280"/>
+<circle class="s-end k-drive" cx="687" cy="280" r="3"/>
+<text class="s-tag k-drivet" x="695" y="284">← Nano D6 (1k) · 10k to 3.3 V · button</text>
+<line class="s-pin k-drive" x1="379" y1="308" x2="405" y2="308"/>
+<text class="s-num" x="415" y="312">9</text>
+<text class="s-name" x="439" y="312">uart_rxd</text>
+<line class="s-wire k-drive" x1="379" y1="308" x2="343" y2="308"/>
+<circle class="s-end k-drive" cx="343" cy="308" r="3"/>
+<text class="s-tag k-drivet" x="335" y="312" text-anchor="end">← CP2102 TXD · 10k to 3.3 V</text>
+<line class="s-pin k-open" x1="625" y1="308" x2="651" y2="308"/>
+<text class="s-num" x="615" y="312" text-anchor="end">36</text>
+<text class="s-name" x="591" y="312" text-anchor="end">scan_in</text>
+<line class="s-wire k-open" x1="651" y1="308" x2="687" y2="308"/>
+<circle class="s-end k-open" cx="687" cy="308" r="3"/>
+<text class="s-tag k-opent" x="695" y="312">open</text>
+<line class="s-pin k-open" x1="379" y1="336" x2="405" y2="336"/>
+<text class="s-num" x="415" y="340">10</text>
+<text class="s-name" x="439" y="340">scan_out</text>
+<line class="s-wire k-open" x1="379" y1="336" x2="343" y2="336"/>
+<circle class="s-end k-open" cx="343" cy="336" r="3"/>
+<text class="s-tag k-opent" x="335" y="340" text-anchor="end">open</text>
+<line class="s-pin k-nc" x1="625" y1="336" x2="651" y2="336"/>
+<text class="s-num s-faded" x="615" y="340" text-anchor="end">35</text>
+<text class="s-name s-faded" x="591" y="340" text-anchor="end">nc</text>
+<line class="s-pin k-nc" x1="379" y1="364" x2="405" y2="364"/>
+<text class="s-num s-faded" x="415" y="368">11</text>
+<text class="s-name s-faded" x="439" y="368">nc</text>
+<line class="s-pin k-nc" x1="625" y1="364" x2="651" y2="364"/>
+<text class="s-num s-faded" x="615" y="368" text-anchor="end">34</text>
+<text class="s-name s-faded" x="591" y="368" text-anchor="end">nc</text>
+<line class="s-pin k-nc" x1="379" y1="392" x2="405" y2="392"/>
+<text class="s-num s-faded" x="415" y="396">12</text>
+<text class="s-name s-faded" x="439" y="396">nc</text>
+<line class="s-pin k-drive" x1="625" y1="392" x2="651" y2="392"/>
+<text class="s-num" x="615" y="396" text-anchor="end">33</text>
+<text class="s-name" x="591" y="396" text-anchor="end">trst_n</text>
+<line class="s-wire k-drive" x1="651" y1="392" x2="687" y2="392"/>
+<circle class="s-end k-drive" cx="687" cy="392" r="3"/>
+<text class="s-tag k-drivet" x="695" y="396">← Nano D5 (1k) · 10k to 3.3 V</text>
+<line class="s-pin k-drive" x1="379" y1="420" x2="405" y2="420"/>
+<text class="s-num" x="415" y="424">13</text>
+<text class="s-name" x="439" y="424">clk</text>
+<line class="s-wire k-drive" x1="379" y1="420" x2="343" y2="420"/>
+<circle class="s-end k-drive" cx="343" cy="420" r="3"/>
+<text class="s-tag k-drivet" x="335" y="424" text-anchor="end">← function gen 10 MHz · 10k to GND</text>
+<line class="s-pin k-drive" x1="625" y1="420" x2="651" y2="420"/>
+<text class="s-num" x="615" y="424" text-anchor="end">32</text>
+<text class="s-name" x="591" y="424" text-anchor="end">tms</text>
+<line class="s-wire k-drive" x1="651" y1="420" x2="687" y2="420"/>
+<circle class="s-end k-drive" cx="687" cy="420" r="3"/>
+<text class="s-tag k-drivet" x="695" y="424">← Nano D7 (1k) · 10k to 3.3 V</text>
+<line class="s-pin k-open" x1="379" y1="448" x2="405" y2="448"/>
+<text class="s-num" x="415" y="452">14</text>
+<text class="s-name" x="439" y="452">dft_sdi_1</text>
+<line class="s-wire k-open" x1="379" y1="448" x2="343" y2="448"/>
+<circle class="s-end k-open" cx="343" cy="448" r="3"/>
+<text class="s-tag k-opent" x="335" y="452" text-anchor="end">open</text>
+<line class="s-pin k-out" x1="625" y1="448" x2="651" y2="448"/>
+<text class="s-num" x="615" y="452" text-anchor="end">31</text>
+<text class="s-name" x="591" y="452" text-anchor="end">tdo_en</text>
+<line class="s-wire k-out" x1="651" y1="448" x2="687" y2="448"/>
+<circle class="s-end k-out" cx="687" cy="448" r="3"/>
+<text class="s-tag k-outt" x="695" y="452">→ 10k to 3.3 V (held at 0.04 V)</text>
+<line class="s-pin k-gndio" x1="379" y1="476" x2="405" y2="476"/>
+<text class="s-num" x="415" y="480">15</text>
+<text class="s-name" x="439" y="480">VSS_IO</text>
+<line class="s-wire k-gndio" x1="379" y1="476" x2="343" y2="476"/>
+<circle class="s-end k-gndio" cx="343" cy="476" r="3"/>
+<text class="s-tag k-gndiot" x="335" y="480" text-anchor="end">GND</text>
+<line class="s-pin k-gndio" x1="625" y1="476" x2="651" y2="476"/>
+<text class="s-num" x="615" y="480" text-anchor="end">30</text>
+<text class="s-name" x="591" y="480" text-anchor="end">VSS_IO</text>
+<line class="s-wire k-gndio" x1="651" y1="476" x2="687" y2="476"/>
+<circle class="s-end k-gndio" cx="687" cy="476" r="3"/>
+<text class="s-tag k-gndiot" x="695" y="480">GND</text>
+<line class="s-pin k-gnd" x1="379" y1="504" x2="405" y2="504"/>
+<text class="s-num" x="415" y="508">16</text>
+<text class="s-name" x="439" y="508">VSS</text>
+<line class="s-wire k-gnd" x1="379" y1="504" x2="343" y2="504"/>
+<circle class="s-end k-gnd" cx="343" cy="504" r="3"/>
+<text class="s-tag k-gndt" x="335" y="508" text-anchor="end">GND</text>
+<line class="s-pin k-gnd" x1="625" y1="504" x2="651" y2="504"/>
+<text class="s-num" x="615" y="508" text-anchor="end">29</text>
+<text class="s-name" x="591" y="508" text-anchor="end">VSS</text>
+<line class="s-wire k-gnd" x1="651" y1="504" x2="687" y2="504"/>
+<circle class="s-end k-gnd" cx="687" cy="504" r="3"/>
+<text class="s-tag k-gndt" x="695" y="508">GND</text>
+<line class="s-pin k-core" x1="379" y1="532" x2="405" y2="532"/>
+<text class="s-num" x="415" y="536">17</text>
+<text class="s-name" x="439" y="536">VDD</text>
+<line class="s-wire k-core" x1="379" y1="532" x2="343" y2="532"/>
+<circle class="s-end k-core" cx="343" cy="532" r="3"/>
+<text class="s-tag k-coret" x="335" y="536" text-anchor="end">1.8 V core</text>
+<line class="s-pin k-core" x1="625" y1="532" x2="651" y2="532"/>
+<text class="s-num" x="615" y="536" text-anchor="end">28</text>
+<text class="s-name" x="591" y="536" text-anchor="end">VDD</text>
+<line class="s-wire k-core" x1="651" y1="532" x2="687" y2="532"/>
+<circle class="s-end k-core" cx="687" cy="532" r="3"/>
+<text class="s-tag k-coret" x="695" y="536">1.8 V core</text>
+<line class="s-pin k-nc" x1="379" y1="560" x2="405" y2="560"/>
+<text class="s-num s-faded" x="415" y="564">18</text>
+<text class="s-name s-faded" x="439" y="564">nc</text>
+<line class="s-pin k-io" x1="625" y1="560" x2="651" y2="560"/>
+<text class="s-num" x="615" y="564" text-anchor="end">27</text>
+<text class="s-name" x="591" y="564" text-anchor="end">VDD_IO</text>
+<line class="s-wire k-io" x1="651" y1="560" x2="687" y2="560"/>
+<circle class="s-end k-io" cx="687" cy="560" r="3"/>
+<text class="s-tag k-iot" x="695" y="564">3.3 V I/O</text>
+<line class="s-pin k-io" x1="379" y1="588" x2="405" y2="588"/>
+<text class="s-num" x="415" y="592">19</text>
+<text class="s-name" x="439" y="592">VDD_IO</text>
+<line class="s-wire k-io" x1="379" y1="588" x2="343" y2="588"/>
+<circle class="s-end k-io" cx="343" cy="588" r="3"/>
+<text class="s-tag k-iot" x="335" y="592" text-anchor="end">3.3 V I/O</text>
+<line class="s-pin k-out" x1="625" y1="588" x2="651" y2="588"/>
+<text class="s-num" x="615" y="592" text-anchor="end">26</text>
+<text class="s-name" x="591" y="592" text-anchor="end">tdo</text>
+<line class="s-wire k-out" x1="651" y1="588" x2="687" y2="588"/>
+<circle class="s-end k-out" cx="687" cy="588" r="3"/>
+<text class="s-tag k-outt" x="695" y="592">→ Nano A0 · 10k to 3.3 V · scope CH4</text>
+<line class="s-pin k-open" x1="379" y1="616" x2="405" y2="616"/>
+<text class="s-num" x="415" y="620">20</text>
+<text class="s-name" x="439" y="620">dft_sdi_2</text>
+<line class="s-wire k-open" x1="379" y1="616" x2="343" y2="616"/>
+<circle class="s-end k-open" cx="343" cy="616" r="3"/>
+<text class="s-tag k-opent" x="335" y="620" text-anchor="end">open</text>
+<line class="s-pin k-drive" x1="625" y1="616" x2="651" y2="616"/>
+<text class="s-num" x="615" y="620" text-anchor="end">25</text>
+<text class="s-name" x="591" y="620" text-anchor="end">tdi</text>
+<line class="s-wire k-drive" x1="651" y1="616" x2="687" y2="616"/>
+<circle class="s-end k-drive" cx="687" cy="616" r="3"/>
+<text class="s-tag k-drivet" x="695" y="620">← Nano D4 (1k) · 10k to 3.3 V</text>
+<line class="s-pin k-open" x1="379" y1="644" x2="405" y2="644"/>
+<text class="s-num" x="415" y="648">21</text>
+<text class="s-name" x="439" y="648">dft_sdo_1</text>
+<line class="s-wire k-open" x1="379" y1="644" x2="343" y2="644"/>
+<circle class="s-end k-open" cx="343" cy="644" r="3"/>
+<text class="s-tag k-opent" x="335" y="648" text-anchor="end">open</text>
+<line class="s-pin k-flag" x1="625" y1="644" x2="651" y2="644"/>
+<text class="s-num" x="615" y="648" text-anchor="end">24</text>
+<text class="s-name" x="591" y="648" text-anchor="end">tck</text>
+<line class="s-wire k-flag" x1="651" y1="644" x2="687" y2="644"/>
+<circle class="s-end k-flag" cx="687" cy="644" r="3"/>
+<text class="s-tag k-flagt" x="695" y="648">← Nano D2 (1k) · 10k to 3.3 V · CH3 · reads open</text>
+<line class="s-pin k-nc" x1="379" y1="672" x2="405" y2="672"/>
+<text class="s-num s-faded" x="415" y="676">22</text>
+<text class="s-name s-faded" x="439" y="676">nc</text>
+<line class="s-pin k-nc" x1="625" y1="672" x2="651" y2="672"/>
+<text class="s-num s-faded" x="615" y="676" text-anchor="end">23</text>
+<text class="s-name s-faded" x="591" y="676" text-anchor="end">nc</text>
+</svg>
+  </div>
+  <div class="legend" aria-label="Wire colors">
+    <span><i style="background: var(--c-core)"></i>1.8 V core</span>
+    <span><i style="background: var(--c-io)"></i>3.3 V I/O</span>
+    <span><i style="background: var(--c-gnd)"></i>VSS ground</span>
+    <span><i style="background: var(--c-gndio)"></i>VSS_IO ground</span>
+    <span><i style="background: var(--c-drive)"></i>Input we drive</span>
+    <span><i style="background: var(--c-out)"></i>Output the chip drives</span>
+    <span><i style="background: var(--c-open)"></i>Open or not connected</span>
+    <span><i style="background: var(--bad)"></i>Problem found</span>
+  </div>
+  <h3>Bench equipment</h3>
+  <div class="figure">
+<svg class="stick" viewBox="0 0 1020 364" role="img" aria-labelledby="eqTitle" xmlns="http://www.w3.org/2000/svg">
+<title id="eqTitle">Bench equipment connected to the chip board</title>
+<rect class="s-chip" x="760" y="20" width="220" height="336" rx="8"/>
+<text class="s-chiptitle" x="870.0" y="186.0" text-anchor="middle">Breadboard</text>
+<text class="s-chipsub" x="870.0" y="204.0" text-anchor="middle">QFN44 socket adapter</text>
+<rect class="s-box" x="20" y="20" width="230" height="52" rx="6"/>
+<text class="s-boxt" x="34" y="42">Bench supply</text>
+<text class="s-boxs" x="34" y="60">dual output, one ground</text>
+<line class="s-wire k-core" x1="250" y1="46.0" x2="760" y2="46.0"/>
+<circle class="s-end k-core" cx="760" cy="46.0" r="3.5"/>
+<text class="s-lab" x="505.0" y="38.0" text-anchor="middle">1.8 V → pins 7, 17, 28, 41 · 3.3 V → pins 8, 19, 27, 40 · GND → all 8 ground pins</text>
+<rect class="s-box" x="20" y="88" width="230" height="52" rx="6"/>
+<text class="s-boxt" x="34" y="110">Function generator</text>
+<text class="s-boxs" x="34" y="128">10 MHz square, 0–3.3 V</text>
+<line class="s-wire k-drive" x1="250" y1="114.0" x2="760" y2="114.0"/>
+<circle class="s-end k-drive" cx="760" cy="114.0" r="3.5"/>
+<text class="s-lab" x="505.0" y="106.0" text-anchor="middle">clock → pin 13</text>
+<rect class="s-box" x="20" y="156" width="230" height="52" rx="6"/>
+<text class="s-boxt" x="34" y="178">Arduino Nano</text>
+<text class="s-boxs" x="34" y="196">USB · usbserial-110 · JTAG</text>
+<line class="s-wire k-drive" x1="250" y1="182.0" x2="760" y2="182.0"/>
+<circle class="s-end k-drive" cx="760" cy="182.0" r="3.5"/>
+<text class="s-lab" x="505.0" y="174.0" text-anchor="middle">D2→24 · D7→32 · D4→25 · D5→33 · D6→37 · A0←26 · GND</text>
+<rect class="s-box" x="20" y="224" width="230" height="52" rx="6"/>
+<text class="s-boxt" x="34" y="246">CP2102 adapter</text>
+<text class="s-boxs" x="34" y="264">USB · usbserial-0001 · UART</text>
+<line class="s-wire k-out" x1="250" y1="250.0" x2="760" y2="250.0"/>
+<circle class="s-end k-out" cx="760" cy="250.0" r="3.5"/>
+<text class="s-lab" x="505.0" y="242.0" text-anchor="middle">TXD→pins 4+9 · RXD←pin 3 · GND</text>
+<rect class="s-box" x="20" y="292" width="230" height="52" rx="6"/>
+<text class="s-boxt" x="34" y="314">Oscilloscope</text>
+<text class="s-boxs" x="34" y="332">probes and channels on 10X</text>
+<line class="s-wire k-open" x1="250" y1="318.0" x2="760" y2="318.0"/>
+<circle class="s-end k-open" cx="760" cy="318.0" r="3.5"/>
+<text class="s-lab" x="505.0" y="310.0" text-anchor="middle">CH1 pin 4 · CH2 pin 3 · CH3 pin 24 · CH4 pin 26</text>
+</svg>
+  </div>
+</section>
+
+<section>
+  <h2>How the board is wired now</h2>
+  <p class="muted">Every input the chip does not drive has a 10 kΩ resistor so it never floats. Nano lines are open-drain: the Nano only pulls low, and the 10 kΩ to 3.3 V makes the high, so 5 V never reaches the chip.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Chip pin</th><th>Signal</th><th>Connected to</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr class="group"><td colspan="4">Power</td></tr>
+        <tr><td class="num">7, 17, 28, 41</td><td>VDD (core)</td><td>1.8 V supply (red)</td><td>Measured 1.79 V, about 640 µA running</td></tr>
+        <tr><td class="num">8, 19, 27, 40</td><td>VDD_IO</td><td>3.3 V supply (yellow)</td><td></td></tr>
+        <tr><td class="num">5, 16, 29, 38 · 6, 15, 30, 39</td><td>VSS · VSS_IO</td><td>Board ground, all 8 tied</td><td>Both supply negatives tied here</td></tr>
+        <tr class="group"><td colspan="4">Clock and reset</td></tr>
+        <tr><td class="num">13</td><td>clk</td><td>Function generator, 10 MHz square, 0–3.3 V · 10 kΩ to GND</td><td>Working</td></tr>
+        <tr><td class="num">37</td><td>rst_n (active low)</td><td>10 kΩ to 3.3 V · push button to GND · Nano D6 through 1 kΩ</td><td>Working: holding it low silences TX</td></tr>
+        <tr class="group"><td colspan="4">UART</td></tr>
+        <tr><td class="num">9 + 4</td><td>uart_rxd, uart_rxd_2 (tied)</td><td>10 kΩ to 3.3 V · CP2102 TXD · scope CH1 (yellow)</td><td>Requests arrive clean when paced</td></tr>
+        <tr><td class="num">3</td><td>uart_txd</td><td>CP2102 RXD · scope CH2 (purple)</td><td>Same stream as pin 1</td></tr>
+        <tr><td class="num">1</td><td>uart_txd_2</td><td>Open (was CP2102 RXD until Dec 3)</td><td>Same stream as pin 3</td></tr>
+        <tr class="group"><td colspan="4">JTAG</td></tr>
+        <tr><td class="num">24</td><td>TCK</td><td>10 kΩ to 3.3 V · Nano D2 through 1 kΩ · scope CH3 (blue)</td><td class="flag">Reads open in diode test. Wiring removed for testing: put back after Test A</td></tr>
+        <tr><td class="num">32</td><td>TMS</td><td>10 kΩ to 3.3 V · Nano D7 through 1 kΩ</td><td>Moved off D3, which would not pull low</td></tr>
+        <tr><td class="num">25</td><td>TDI</td><td>10 kΩ to 3.3 V · Nano D4 through 1 kΩ</td><td></td></tr>
+        <tr><td class="num">33</td><td>TRST_N</td><td>10 kΩ to 3.3 V · Nano D5 through 1 kΩ</td><td></td></tr>
+        <tr><td class="num">26</td><td>TDO</td><td>Nano A0 · 10 kΩ to 3.3 V · scope CH4 (green)</td><td>Chip holds it at 0.04 V</td></tr>
+        <tr><td class="num">31</td><td>TDO_EN</td><td>10 kΩ to 3.3 V</td><td>Chip holds it at 0.04 V</td></tr>
+        <tr class="group"><td colspan="4">Scan and test</td></tr>
+        <tr><td class="num">43</td><td>SE (scan enable)</td><td>GND</td><td>Keeps the chip in normal mode</td></tr>
+        <tr><td class="num">10, 14, 20, 21, 36, 42</td><td>scan_out, dft_sdi_1, dft_sdi_2, dft_sdo_1, scan_in, dft_sdo_2</td><td>Open</td><td>Used only in Test F</td></tr>
+        <tr class="group"><td colspan="4">Not connected</td></tr>
+        <tr><td class="num">2, 11, 12, 18, 22, 23, 34, 35, 44</td><td>nc</td><td>Open</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Equipment</th><th>Connection</th><th>Rule</th></tr></thead>
+      <tbody>
+        <tr><td>Arduino Nano (JTAG)</td><td>USB to Mac as <code>/dev/cu.usbserial-110</code> · GND to board ground</td><td>Never connect its 5V, 3V3 or VIN pins</td></tr>
+        <tr><td>CP2102 (UART)</td><td>USB to Mac as <code>/dev/cu.usbserial-0001</code> · TXD, RXD, GND</td><td>Leave 5V, 3V3 and DTR unconnected</td></tr>
+        <tr><td>Scope</td><td>CH1 pin 4 · CH2 pin 3 · CH3 pin 24 · CH4 pin 26</td><td>Probe and channel both on 10X</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>What the tests have shown</h2>
+  <ol class="findings">
+    <li><strong>Power, clock and reset work.</strong> Core current rises with the clock, and holding reset silences the chip within 0.1 s.</li>
+    <li><strong>The chip sends <code>0A 00 00 00</code> on its own.</strong> It starts right after every reset, repeats every 3.9 ms at 10 MHz and 7.8 ms at 5 MHz (about 39,000 clock cycles), and does not change when RX is held high. In the GitHub RTL it can only transmit after receiving a 28-byte frame.</li>
+    <li><strong>Unpaced requests were being corrupted on the board.</strong> The chip's own TX bursts couple onto the RX line and flip bits in any request byte they overlap. Sending in the gaps between bursts fixed it.</li>
+    <li><strong>Clean requests still get no reply.</strong> Over 100 paced T1–T6 requests, read on both TX pins, returned no answer.</li>
+    <li><strong>The USB adapter is fine.</strong> A loopback returned 2,284 of 2,284 bytes with no extras.</li>
+    <li><strong>The bench JTAG method is correct.</strong> The Nano's exact bit sequence reads IDCODE <code>0x1FF00001</code> from the RTL in simulation.</li>
+    <li><strong>Four board faults were found and fixed:</strong> TCK's 10 kΩ went to GND, the pin 32 extension connector was open, TCK and TMS were shorted, and Nano D3 would not pull low.</li>
+    <li><strong>The JTAG output pads work but are stuck at 0.</strong> Pins 26 and 31 stay at 0.04 V against a 10 kΩ pull-up.</li>
+    <li><strong>Pin 24 (TCK) is not connected to the chip.</strong> In the diode test every pin reads 0.53–0.58 V, but pin 24 reads open with its board wiring removed.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Test plan from here</h2>
+  <p class="muted">Run these in order. Each test answers one question, and its result decides what comes next.</p>
+  <ol class="plan">
+    <li>
+      <div class="top"><h3>Reseat the chip and re-test pin 24</h3><span class="pill next">Next</span></div>
+      <p class="q">Is TCK open at the socket, or inside the chip?</p>
+      <ol class="steps">
+        <li>Power off everything and unplug both USB cables.</li>
+        <li>Note where the chip's pin 1 dot points.</li>
+        <li>Open the socket, lift the chip, and check the pin 24 lead and the socket contact under it.</li>
+        <li>Put the chip back the same way and close the socket.</li>
+        <li>Diode mode, red on ground, black on pin 24 with its wiring still removed.</li>
+        <li>Put pin 24's wiring back.</li>
+      </ol>
+      <dl class="outcomes">
+        <dt>About 0.55 V</dt><dd>It was the socket. Power up and run the JTAG read: expect <code>IDCODE 0x1FF00001</code>. Then go to Test D.</dd>
+        <dt>Still open</dt><dd>TCK is broken inside the package (bond wire or pad). JTAG cannot work on this chip. Go to Test C.</dd>
+      </dl>
+    </li>
+    <li>
+      <div class="top"><h3>Clock and core-voltage sweep</h3><span class="pill ok">Ready</span></div>
+      <p class="q">Does the logic answer if it has more time per clock or more voltage?</p>
+      <p>If paths inside the chip are too slow for 10 MHz, the receiver or the FFN can fail while the simpler transmitter still runs. A slower clock or slightly higher core voltage would then make the chip answer. This is the pass/fail map (shmoo) from the ATE lecture. Each point sends paced T2 five times.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Function generator</th><th>Host baud</th><th>Core 1.80 V</th><th>Core 1.90 V</th><th>Core 1.98 V</th></tr></thead>
+          <tbody>
+            <tr><td class="num">10.0000 MHz</td><td class="num">115,200</td><td><span class="pill bad">No reply</span></td><td>to test</td><td>to test</td></tr>
+            <tr><td class="num">4.9536 MHz</td><td class="num">57,600</td><td>to test</td><td>to test</td><td>to test</td></tr>
+            <tr><td class="num">3.3024 MHz</td><td class="num">38,400</td><td>to test</td><td>to test</td><td>to test</td></tr>
+            <tr><td class="num">1.6512 MHz</td><td class="num">19,200</td><td>to test</td><td>to test</td><td>to test</td></tr>
+            <tr><td class="num">0.8256 MHz</td><td class="num">9,600</td><td>to test</td><td>to test</td><td>to test</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ol class="steps">
+        <li>Set the function generator to the frequency in the row, still a 0–3.3 V square wave. The chip's baud rate is the clock divided by 86, so these frequencies give standard baud rates.</li>
+        <li>Press reset, then tell Claude the row and core voltage. Claude runs paced T2 at that baud.</li>
+        <li>Do all five clock rows at 1.80 V first. Only then raise the core supply, never above 1.98 V. Keep VDD_IO at 3.3 V. Stop and power down if core current jumps.</li>
+      </ol>
+      <dl class="outcomes">
+        <dt>Any point answers <code>80 3F 00 C0</code></dt><dd>The chip works and 10 MHz is too fast. Run T1–T6 at that point and record the passing region.</dd>
+        <dt>No point answers</dt><dd>It is not a speed problem. The cause is a pad or netlist difference, which the tapeout files will show.</dd>
+      </dl>
+    </li>
+    <li>
+      <div class="top"><h3>Screen a second chip</h3><span class="pill wait">If the team has one</span></div>
+      <p class="q">Are these failures in this chip only, or in every chip?</p>
+      <ol class="steps">
+        <li>Power off and swap the chip, matching the pin 1 dot.</li>
+        <li>Diode-test every pin as before, especially pin 24.</li>
+        <li>Power up. Claude records the idle UART stream, runs paced T2, and runs the JTAG read.</li>
+      </ol>
+      <dl class="outcomes">
+        <dt>Second chip works</dt><dd>The first chip is defective. Finish T1–T6 on the good one.</dd>
+        <dt>Same failures</dt><dd>It is a design or tapeout problem shared by every chip. The tapeout files decide the cause.</dd>
+      </dl>
+    </li>
+    <li>
+      <div class="top"><h3>Look inside with JTAG</h3><span class="pill wait">After pin 24 is fixed</span></div>
+      <p class="q">What does the chip's receiver actually see?</p>
+      <p>Send paced T2 over UART, then read JTAG <code>status</code> (receiver byte strobe and frame counter), <code>in</code> (the W1, W2, x, b1, b2 values the chip stored) and <code>pipe</code> (MAC, GeLU and y).</p>
+      <dl class="outcomes">
+        <dt>Frame counter never moves</dt><dd>RX does not reach the receiver logic: a pad or connection problem.</dd>
+        <dt>Inputs stored correctly, y wrong</dt><dd>The math path is the problem. <code>pipe</code> shows which stage.</dd>
+        <dt>y correct, no UART reply</dt><dd>The transmit path is the problem.</dd>
+      </dl>
+    </li>
+    <li>
+      <div class="top"><h3>Recovery and repeatability</h3><span class="pill wait">After T2 passes</span></div>
+      <p class="q">Does the chip recover from a bad frame and answer reliably?</p>
+      <p>Deck tests 10 and 11: send 27 bytes, reset, then T2, and expect the T2 answer. Then send each test 100 times and expect zero failures.</p>
+    </li>
+    <li>
+      <div class="top"><h3>Scan chain shift</h3><span class="pill wait">Needs the scan files</span></div>
+      <p class="q">Do the core flip-flops shift data, and can we test the FFN through scan?</p>
+      <p>Set SE (pin 43) high, drive scan_in (pin 36, tied to 14 and 20), and watch scan_out (10), dft_sdo_1 (21) and dft_sdo_2 (42) on the scope. With the scan definition file from the tapeout, scan can load FFN inputs and read the results even if UART and JTAG never work.</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>Decision path</h2>
+  <div class="flow">
+    <div><b>Test A: pin 24 fixed</b><span>JTAG read, then Test D to find where the UART path breaks.</span></div>
+    <div><b>Test A: pin 24 still open</b><span>Test C on a second chip. Rely on the tapeout files for the cause.</span></div>
+    <div><b>Test B: any point answers</b><span>Run T1–T6 there. Record the passing clock and voltage region for the report.</span></div>
+    <div><b>Test B: nothing answers</b><span>Not a speed problem. Wait for the netlist and pad list.</span></div>
+    <div><b>Tapeout files arrive</b><span>Compare with GitHub (see the Cadence check). A pin-map mismatch can be fixed by moving wires.</span></div>
+  </div>
+</section>
+
+<footer>
+  <span>Scripts, the Nano sketch and every run log: branch <span class="mono">bringup/jtag-bench</span>, folder <span class="mono">FFN_SV/scripts/bench/</span>.</span>
+  <span>Questions for the tapeout files: <a href="https://claude.ai/artifact/UyytP6DFKoKGvLhjead6wL">Tapeout vs GitHub Check</a>.</span>
+</footer>
+</main>

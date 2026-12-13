@@ -1,0 +1,3 @@
+[    0.000s] note   Session 4; idcode loop #10, TMS verified on scope; green on pin 31 (TDO_EN) then 26 (TDO)
+[    0.000s] info   mode=loop nano=/dev/cu.usbserial-110 uart=None
+[    2.614s] nano   (no banner)

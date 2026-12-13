@@ -1,0 +1,7 @@
+{"time": "2026-12-02T15:57:54.047", "t": 0.0, "kind": "note", "data": "reset before pin-3 paced T2"}
+{"time": "2026-12-02T15:57:54.047", "t": 0.0002, "kind": "info", "data": "mode=run nano=/dev/cu.usbserial-110 uart=None"}
+{"time": "2026-12-02T15:57:56.675", "t": 2.628, "kind": "nano", "data": "FFN JTAG helper ready. All lines released. Type help."}
+{"time": "2026-12-02T15:57:56.675", "t": 2.6285, "kind": "send", "data": "chipreset"}
+{"time": "2026-12-02T15:57:57.295", "t": 3.2484, "kind": "nano", "data": "> chipreset\r\nRST_N pulsed low for 100 ms."}
+{"time": "2026-12-02T15:57:57.798", "t": 3.7511, "kind": "send", "data": "release"}
+{"time": "2026-12-02T15:57:58.315", "t": 4.2682, "kind": "nano", "data": "> release\r\nAll lines released."}

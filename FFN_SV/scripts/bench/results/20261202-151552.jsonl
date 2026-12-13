@@ -1,0 +1,23 @@
+{"time": "2026-12-02T15:15:52.099", "t": 0.0, "kind": "note", "data": "Session 4; D6 now wired to pin 37; chipreset then JTAG bringup"}
+{"time": "2026-12-02T15:15:52.099", "t": 0.0001, "kind": "info", "data": "mode=run nano=/dev/cu.usbserial-110 uart=None"}
+{"time": "2026-12-02T15:15:54.728", "t": 2.6293, "kind": "nano", "data": "FFN JTAG helper ready. All lines released. Type help."}
+{"time": "2026-12-02T15:15:54.729", "t": 2.6296, "kind": "send", "data": "chipreset"}
+{"time": "2026-12-02T15:15:55.347", "t": 3.2476, "kind": "nano", "data": "> chipreset\r\nRST_N pulsed low for 100 ms."}
+{"time": "2026-12-02T15:15:56.352", "t": 4.253, "kind": "send", "data": "trst 0"}
+{"time": "2026-12-02T15:15:56.869", "t": 4.7699, "kind": "nano", "data": "> trst 0\r\nTRST_N held LOW (TAP in reset)."}
+{"time": "2026-12-02T15:15:57.871", "t": 5.7717, "kind": "send", "data": "trst 1"}
+{"time": "2026-12-02T15:15:58.386", "t": 6.2873, "kind": "nano", "data": "> trst 1\r\nTRST_N released (high)."}
+{"time": "2026-12-02T15:15:59.391", "t": 7.2921, "kind": "send", "data": "control 0"}
+{"time": "2026-12-02T15:15:59.913", "t": 7.8133, "kind": "nano", "data": "> control 0\r\nCONTROL was force_start=0 force_reset=0   now written: 0"}
+{"time": "2026-12-02T15:16:00.915", "t": 8.8161, "kind": "send", "data": "idcode"}
+{"time": "2026-12-02T15:16:01.436", "t": 9.3367, "kind": "nano", "data": "> idcode\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nIDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected"}
+{"time": "2026-12-02T15:16:02.438", "t": 10.3385, "kind": "send", "data": "bypass"}
+{"time": "2026-12-02T15:16:02.952", "t": 10.8532, "kind": "nano", "data": "> bypass\r\n  IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)\r\nBYPASS sent 0xA5C3, got 0x0000  FAIL (expected input shifted by one bit)"}
+{"time": "2026-12-02T15:16:03.955", "t": 11.856, "kind": "send", "data": "status 3"}
+{"time": "2026-12-02T15:16:04.678", "t": 12.5793, "kind": "nano", "data": "> status 3\r\nSTATUS 0x0000  ready=0 done=0 ffn_start=0 rx_dv=0 tx_dv=0 tx_busy=0 state=0\r\nSTATUS 0x0000  ready=0 done=0 ffn_start=0 rx_dv=0 tx_dv=0 tx_busy=0 state=0\r\nSTATUS 0x0000  ready=0 done=0 ffn_start=0 rx_dv=0 tx_dv=0 tx_busy=0 state=0"}
+{"time": "2026-12-02T15:16:05.681", "t": 13.5816, "kind": "send", "data": "pipe"}
+{"time": "2026-12-02T15:16:06.199", "t": 14.0998, "kind": "nano", "data": "> pipe\r\nmac_out   : 0x0000 0x0000\r\ngelu_out  : 0x0000 0x0000\r\nmac_out_2 : 0x0000 0x0000\r\ny         : 0x0000 0x0000\r\ny as UART bytes (low byte first): 00 00 00 00"}
+{"time": "2026-12-02T15:16:07.204", "t": 15.1049, "kind": "send", "data": "in"}
+{"time": "2026-12-02T15:16:07.726", "t": 15.6264, "kind": "nano", "data": "> in\r\nW1 : 0x0000 0x0000 0x0000 0x0000\r\nW2 : 0x0000 0x0000 0x0000 0x0000\r\nx  : 0x0000 0x0000\r\nb1 : 0x0000 0x0000\r\nb2 : 0x0000 0x0000"}
+{"time": "2026-12-02T15:16:08.731", "t": 16.6318, "kind": "send", "data": "release"}
+{"time": "2026-12-02T15:16:09.241", "t": 17.1419, "kind": "nano", "data": "> release\r\nAll lines released."}

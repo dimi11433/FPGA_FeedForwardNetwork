@@ -1,0 +1,4 @@
+{"time": "2026-12-03T17:03:02.008477", "note": "chip 2 first T2", "mode": "tests"}
+{"run": 0, "case": "T2", "during_len": 0, "sent": "000000000000000000000000000000000000000000000000803f00c0", "expect": "803f00c0", "found": false, "offset": -1, "pre": "0000", "post": "", "other_after": [], "t_send": 259335.751198875}
+{"run": 1, "case": "T2", "during_len": 0, "sent": "000000000000000000000000000000000000000000000000803f00c0", "expect": "803f00c0", "found": false, "offset": -1, "pre": "00", "post": "", "other_after": [], "t_send": 259340.3216525}
+{"run": 2, "case": "T2", "during_len": 0, "sent": "000000000000000000000000000000000000000000000000803f00c0", "expect": "803f00c0", "found": false, "offset": -1, "pre": "00", "post": "", "other_after": [], "t_send": 259344.866255916}

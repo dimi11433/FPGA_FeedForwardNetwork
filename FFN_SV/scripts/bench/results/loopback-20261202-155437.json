@@ -1,0 +1,24 @@
+{
+ "idle_bytes": 0,
+ "results": [
+  {
+   "test": "T2 frame",
+   "sent": 28,
+   "got": 28,
+   "match": true
+  },
+  {
+   "test": "all 256 values",
+   "sent": 256,
+   "got": 256,
+   "match": true
+  },
+  {
+   "test": "random 2000",
+   "sent": 2000,
+   "got": 2000,
+   "match": true
+  }
+ ],
+ "pass": true
+}

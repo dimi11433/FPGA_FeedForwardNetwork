@@ -1,0 +1,34 @@
+UART test frames (T1-T6) - exact bytes we send to the chip
+------------------------------------------------------------
+Link: 115200 baud, 8 data bits, no parity, 1 stop bit (8N1), 10 MHz chip clock.
+Send 28 bytes = 14 BF16 values, each LOW byte first, in this order:
+  W1[0..3], W2[0..3], x[0..1], b1[0..1], b2[0..1]
+Chip answers 4 bytes = y0, y1 (BF16, low byte first).
+BF16 values used: 1.0 = 3F80, -2.0 = C000, 0.5 = 3F00, 3.0 = 4040, -8.0 = C100
+
+T1 all zero
+  send   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  expect 00 00 00 00   (y = 0, 0)
+
+T2 bias only   (b2 = 1.0, -2.0)
+  send   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 3f 00 c0
+  expect 80 3f 00 c0   (y = 1.0, -2.0)
+
+T3 lane check   (b2 = 0.5, 3.0)
+  send   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 3f 40 40
+  expect 00 3f 40 40   (y = 0.5, 3.0)
+
+T4 GeLU(1)   (W2 = [1,0,0,0], b1 = 1.0, -8.0)
+  send   00 00 00 00 00 00 00 00 80 3f 00 00 00 00 00 00 00 00 00 00 80 3f 00 c1 00 00 00 00
+  expect 56 3f 00 00   (y = 0.8359 = GeLU(1), 0)
+
+T5 negatives   (W2 = [1,0,0,1], b1 = -8.0, -8.0, b2 = 0.5, 3.0)
+  send   00 00 00 00 00 00 00 00 80 3f 00 00 00 00 80 3f 00 00 00 00 00 c1 00 c1 00 3f 40 40
+  expect 00 3f 40 40   (y = 0.5, 3.0; GeLU of -8 is 0)
+
+T6 full path   (W1 = [1,0,0,1], W2 = [1,0,0,1], x = 1.0, -8.0)
+  send   80 3f 00 00 00 00 80 3f 80 3f 00 00 00 00 80 3f 80 3f 00 c1 00 00 00 00 00 00 00 00
+  expect 56 3f 00 00   (y = 0.8359, 0)
+
+Expected answers come from the taped-out RTL in simulation (Verilator).
+Script: FFN_SV/scripts/bench/ffn_uart_ladder.py  (python3 ffn_uart_ladder.py vectors)

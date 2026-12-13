@@ -1,0 +1,9 @@
+{"time": "2026-12-02T12:16:33.961", "t": 0.0, "kind": "note", "data": "Session 4 Dec 2; core 1.79 V; first contact"}
+{"time": "2026-12-02T12:16:33.961", "t": 0.0001, "kind": "info", "data": "mode=run nano=/dev/cu.usbserial-110 uart=None"}
+{"time": "2026-12-02T12:16:36.595", "t": 2.6347, "kind": "nano", "data": "FFN JTAG helper ready. All lines released. Type help."}
+{"time": "2026-12-02T12:16:36.596", "t": 2.6351, "kind": "send", "data": "release"}
+{"time": "2026-12-02T12:16:37.119", "t": 3.158, "kind": "nano", "data": "> release\r\nAll lines released."}
+{"time": "2026-12-02T12:16:37.624", "t": 3.6633, "kind": "send", "data": "tdo"}
+{"time": "2026-12-02T12:16:38.147", "t": 4.1862, "kind": "nano", "data": "> tdo\r\nTDO at the pin: 0.02 V"}
+{"time": "2026-12-02T12:16:38.652", "t": 4.6919, "kind": "send", "data": "release"}
+{"time": "2026-12-02T12:16:39.171", "t": 5.2102, "kind": "nano", "data": "> release\r\nAll lines released."}

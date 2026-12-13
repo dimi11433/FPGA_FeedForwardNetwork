@@ -1,0 +1,51 @@
+[    0.000s] note   Session 4; core 1.79 V; bringup sequence; CP2102 listen-only
+[    0.000s] info   mode=bringup nano=/dev/cu.usbserial-110 uart=/dev/cu.usbserial-0001
+[    2.708s] nano   FFN JTAG helper ready. All lines released. Type help.
+[    2.708s] send   release
+[    3.232s] nano   > release
+[    3.232s] nano   All lines released.
+[    6.238s] send   tdo
+[    6.757s] nano   > tdo
+[    6.757s] nano   TDO at the pin: 0.02 V
+[    9.763s] send   trst 0
+[   10.278s] nano   > trst 0
+[   10.278s] nano   TRST_N held LOW (TAP in reset).
+[   13.280s] send   trst 1
+[   13.800s] nano   > trst 1
+[   13.800s] nano   TRST_N released (high).
+[   16.805s] send   control 0
+[   17.320s] nano   > control 0
+[   17.320s] nano   CONTROL was force_start=0 force_reset=0   now written: 0
+[   20.322s] send   idcode
+[   20.837s] nano   > idcode
+[   20.837s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   20.837s] nano   IDCODE 0x00000000  FAIL: all zeros, TDO stuck low or not connected
+[   23.843s] send   bypass
+[   24.362s] nano   > bypass
+[   24.362s] nano     IR capture: 0000  (should end in 01: check TDO wiring, TRST_N high, TCK pull-up)
+[   24.362s] nano   BYPASS sent 0xA5C3, got 0x0000  FAIL (expected input shifted by one bit)
+[   27.364s] send   status 5
+[   28.302s] nano   > status 5
+[   28.302s] nano   STATUS 0x0000  ready=0 done=0 ffn_start=0 rx_dv=0 tx_dv=0 tx_busy=0 state=0
+[   28.302s] nano   STATUS 0x0000  ready=0 done=0 ffn_start=0 rx_dv=0 tx_dv=0 tx_busy=0 state=0
+[   28.302s] nano   STATUS 0x0000  ready=0 done=0 ffn_start=0 rx_dv=0 tx_dv=0 tx_busy=0 state=0
+[   28.302s] nano   STATUS 0x0000  ready=0 done=0 ffn_start=0 rx_dv=0 tx_dv=0 tx_busy=0 state=0
+[   28.302s] nano   STATUS 0x0000  ready=0 done=0 ffn_start=0 rx_dv=0 tx_dv=0 tx_busy=0 state=0
+[   31.307s] send   pipe
+[   31.825s] nano   > pipe
+[   31.825s] nano   mac_out   : 0x0000 0x0000
+[   31.825s] nano   gelu_out  : 0x0000 0x0000
+[   31.825s] nano   mac_out_2 : 0x0000 0x0000
+[   31.825s] nano   y         : 0x0000 0x0000
+[   31.825s] nano   y as UART bytes (low byte first): 00 00 00 00
+[   34.828s] send   in
+[   35.344s] nano   > in
+[   35.344s] nano   W1 : 0x0000 0x0000 0x0000 0x0000
+[   35.344s] nano   W2 : 0x0000 0x0000 0x0000 0x0000
+[   35.344s] nano   x  : 0x0000 0x0000
+[   35.344s] nano   b1 : 0x0000 0x0000
+[   35.344s] nano   b2 : 0x0000 0x0000
+[   40.355s] send   release
+[   40.879s] nano   > release
+[   40.879s] nano   All lines released.
+[   41.025s] info   UART bytes received from chip: 0

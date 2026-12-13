@@ -1,0 +1,9 @@
+{"time": "2026-12-02T12:39:35.465", "t": 0.0, "kind": "note", "data": "Session 4; TMS meter check #2: tms low 30 s then released 30 s (TRST_N=3.3V, pin26-A0 continuity OK)"}
+{"time": "2026-12-02T12:39:35.465", "t": 0.0002, "kind": "info", "data": "mode=run nano=/dev/cu.usbserial-110 uart=None"}
+{"time": "2026-12-02T12:39:38.092", "t": 2.6268, "kind": "nano", "data": "FFN JTAG helper ready. All lines released. Type help."}
+{"time": "2026-12-02T12:39:38.092", "t": 2.6275, "kind": "send", "data": "line tms 0"}
+{"time": "2026-12-02T12:39:38.607", "t": 3.1424, "kind": "nano", "data": "> line tms 0\r\nHeld low (expect < 0.4 V)."}
+{"time": "2026-12-02T12:40:08.612", "t": 33.1476, "kind": "send", "data": "line tms 1"}
+{"time": "2026-12-02T12:40:09.134", "t": 33.6689, "kind": "nano", "data": "> line tms 1\r\nReleased (expect ~3.3 V)."}
+{"time": "2026-12-02T12:40:39.134", "t": 63.6699, "kind": "send", "data": "release"}
+{"time": "2026-12-02T12:40:39.656", "t": 64.1914, "kind": "nano", "data": "> release\r\nAll lines released."}
